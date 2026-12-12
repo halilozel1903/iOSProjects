@@ -1,24 +1,27 @@
-# iOS  Projects 💻
+# iOS Projects 💻
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-13%2B-blue?logo=apple)
+![UIKit](https://img.shields.io/badge/UI-UIKit-lightgrey)
 
 ![Screenshot](Screenshots/iOSApp.jpg)
 
-Swift is a powerful, safe, and expressive programming language for Apple platforms. This repository collects UIKit-based learning projects and keeps their project settings aligned with modern Swift 5 tooling and a practical iOS 13+ baseline.
+A collection of 60+ small, self-contained UIKit projects written in Swift. Each folder is one Xcode project that focuses on a single topic, from views and navigation to Core Data, networking, maps, gestures, speech and Touch ID, so you can open one example, run it and read the code in a few minutes.
 
-## The goal of the Project ⁉️
+## What's inside 🎁
 
-This repository brings together small iOS projects that reinforce core Swift, UIKit, navigation, persistence, networking, gestures, maps, and media concepts with current project settings.
+- **UI basics:** labels, images, colors, alerts, pickers, toolbars, launch screens
+- **Navigation:** segues, navigation and tab bars, multiple view controllers, menus
+- **Lists:** table views, search, collection views
+- **Data:** UserDefaults, Core Data, delegates, NotificationCenter, JSON APIs
+- **Platform features:** MapKit, Touch ID, speech recognition, SiriKit, quick actions, custom keyboards
+- **Architecture:** MVC and MVVM examples
 
+## Requirements 📋
 
-## Content of the Project 🎁
-It includes applications at different levels developed with Swift 5-compatible settings and an iOS 13+ deployment target.
-
-
-
-## Modern baseline ✨
-
-- Swift language version: Swift 5 project setting across Xcode projects.
-- Deployment target: iOS 13.0 for older sample apps so they use a modern UIKit baseline while keeping broad device compatibility.
-- Tooling metadata: Xcode project upgrade checks are normalized for current Xcode-era settings.
+- A Mac with Xcode (the projects use the Swift 5 language setting)
+- iOS 13.0 or newer, on the simulator or a device
 
 ## How to run ▶️
 
@@ -111,12 +114,12 @@ It includes applications at different levels developed with Swift 5-compatible s
 <img src="Screenshots/Currency2.png" width="200" /> <img src="Screenshots/Currency3.png" width="200" /> <br>
 
 
-- [Downloading Web Content](DownloadingWebContent) :Downloading Web Content application enters an address from the web and takes the source code of the page. Regardless of the http or https section in the application, the address that is directly defined is accessed and the source files of the address are displayed on the Consol screen.
+- [Downloading Web Content](DownloadingWebContent) : Downloading Web Content application enters an address from the web and takes the source code of the page. Regardless of the http or https section in the application, the address that is directly defined is accessed and the source files of the address are displayed on the Consol screen.
 
 <img src="Screenshots/webContent.png" width="500" />
 
 
-- [Web Kit App](WebViewExample) :If url information is entered using Web Kit, it is entered to the desired site without http or https extension. You can go forward or back in the site with the help of 2 buttons. The url address you go to is updated in the TextField field at the top. In order to log in with http, you should make a small adjustment in Plist section. You can find all of these in detail in the project.
+- [Web Kit App](WebViewExample) : If url information is entered using Web Kit, it is entered to the desired site without http or https extension. You can go forward or back in the site with the help of 2 buttons. The url address you go to is updated in the TextField field at the top. In order to log in with http, you should make a small adjustment in Plist section. You can find all of these in detail in the project.
 
 <img src="Screenshots/web1.png" width="200" /> <img src="Screenshots/web2.png" width="200" /> <img src="Screenshots/web3.png" width="200" />
 
@@ -130,9 +133,13 @@ It includes applications at different levels developed with Swift 5-compatible s
 
 <img src="Screenshots/auto_1.png" width="900" />
 
+## Contributing 🤝
+
+Issues and pull requests are welcome. If an example no longer builds with the current Xcode, please open an issue with the project name and the error.
+
 ## Donation 💸
 
-If this project help 💁 you reduce time to develop, you can give me a cup of coffee. ☕
+If this project helps you, you can buy me a cup of coffee. ☕
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
 
