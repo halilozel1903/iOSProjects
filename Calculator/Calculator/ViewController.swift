@@ -1,164 +1,73 @@
-//
-//  ViewController.swift
-//  Calculator
-//
-//  Refactored by Halil Özel on 14.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
 import UIKit
 
-class ViewController: UIViewController {
-    
-    
-    @IBOutlet weak var numberLabel: UILabel!
-    
+/// The keys and the display. The arithmetic is in `Calculator`.
+final class ViewController: UIViewController {
+
+    private let rows = [
+        ["AC", "+/-", "%", "÷"],
+        ["7", "8", "9", "×"],
+        ["4", "5", "6", "−"],
+        ["1", "2", "3", "+"],
+        ["0", ".", "="],
+    ]
+    private var calculator = Calculator()
+
+    private let display: UILabel = {
+        let label = UILabel()
+        label.font = .monospacedDigitSystemFont(ofSize: 72, weight: .light)
+        label.adjustsFontSizeToFitWidth = true
+        label.minimumScaleFactor = 0.3
+        label.textAlignment = .right
+        label.accessibilityIdentifier = "display"
+        return label
+    }()
+
     override func viewDidLoad() {
         super.viewDidLoad()
+        title = "Calculator"
+        view.backgroundColor = .systemBackground
+        let stack = UIStackView(arrangedSubviews: [display] + rows.map(makeRow))
+        stack.axis = .vertical
+        stack.spacing = 12
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+        ])
+        display.text = calculator.display
     }
-    
-    var newOperation = true
-    
-    func addNumberToInput(number : String)   {
-        
-        var textNumber = String(numberLabel.text!)
-        
-        if newOperation {
-            textNumber = ""
-            newOperation = false
+
+    private func makeRow(_ keys: [String]) -> UIStackView {
+        let row = UIStackView(arrangedSubviews: keys.map(makeKey))
+        row.spacing = 12
+        row.distribution = keys.count == 4 ? .fillEqually : .fill
+        if keys.count == 3 {
+            // The zero is as wide as two keys and the space between them.
+            row.arrangedSubviews[1].widthAnchor.constraint(equalTo: row.arrangedSubviews[2].widthAnchor).isActive = true
+            row.arrangedSubviews[0].widthAnchor
+                .constraint(equalTo: row.arrangedSubviews[1].widthAnchor, multiplier: 2, constant: 12).isActive = true
         }
-        
-        textNumber = textNumber + number
-        numberLabel.text = textNumber
-        
+        return row
     }
-    
-    
-    @IBAction func button0(_ sender: Any) {
-        addNumberToInput(number: "0")
-    }
-    
-    @IBAction func button1(_ sender: Any) {
-        addNumberToInput(number: "1")
-    }
-    
-    @IBAction func button2(_ sender: Any) {
-        addNumberToInput(number: "2")
-    }
-    
-    @IBAction func button3(_ sender: Any) {
-        addNumberToInput(number: "3")
-    }
-    
-    @IBAction func button4(_ sender: Any) {
-        addNumberToInput(number: "4")
-    }
-    
-    @IBAction func button5(_ sender: Any) {
-        addNumberToInput(number: "5")
-    }
-    
-    @IBAction func button6(_ sender: Any) {
-        addNumberToInput(number: "6")
-    }
-    
-    @IBAction func button7(_ sender: Any) {
-        addNumberToInput(number: "7")
-    }
-    
-    @IBAction func button8(_ sender: Any) {
-        addNumberToInput(number: "8")
-    }
-    
-    @IBAction func button9(_ sender: Any) {
-        addNumberToInput(number: "9")
-    }
-    
-    @IBAction func buttonDoct(_ sender: Any) {
-        addNumberToInput(number: ",")
-    }
-    
-    var op = "+"
-    var number1 : Double?
-    
-    
-    @IBAction func buttonAC(_ sender: Any) {
-        numberLabel.text = "0"
-        newOperation = true
-    }
-    
-    
-    @IBAction func buttonMinues(_ sender: Any) {
-        var textNumber = String(numberLabel.text!)
-        
-        textNumber = "-" + textNumber
-        numberLabel.text = textNumber
-    }
-    
-    
-    @IBAction func buttonMod(_ sender: Any) {
-        
-        var number1 = Double(numberLabel.text!)
-        
-        number1 = number1! / 100.0
-        
-        numberLabel.text = String(number1!)
-        newOperation = true
-    }
-    
-    
-    
-    @IBAction func buttonMulti(_ sender: Any) {
-        
-        op = "*"
-        number1 = Double(numberLabel.text!)
-        newOperation = true
-        
-    }
-    
-    @IBAction func buttonDiv(_ sender: Any) {
-        
-        op = "/"
-        number1 = Double(numberLabel.text!)
-        newOperation = true
-        
-    }
-    
-    @IBAction func buttonSub(_ sender: Any) {
-        op = "-"
-        number1 = Double(numberLabel.text!)
-        newOperation = true
-        
-    }
-    
-    @IBAction func buttonSum(_ sender: Any) {
-        op = "+"
-        number1 = Double(numberLabel.text!)
-        newOperation = true
-        
-    }
-    
-    @IBAction func buttonEqual(_ sender: Any) {
-        
-        let number2 = Double(numberLabel.text!)
-        var results : Double?
-        
-        switch op {
-        case "*":
-            results = number1! * number2!
-        case "/":
-            results = number1! / number2!
-        case "-":
-            results = number1! - number2!
-        case "+":
-            results = number1! + number2!
-            
-        default:
-            results = 0.0
+
+    private func makeKey(_ key: String) -> UIButton {
+        var configuration = UIButton.Configuration.filled()
+        configuration.cornerStyle = .capsule
+        configuration.attributedTitle = AttributedString(
+            key, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 28, weight: .medium)])
+        )
+        configuration.baseBackgroundColor = switch key {
+        case "÷", "×", "−", "+", "=": .systemOrange
+        case "AC", "+/-", "%": .systemGray
+        default: .darkGray
         }
-        
-        numberLabel.text = String(results!)
-        newOperation = true
+        let button = UIButton(configuration: configuration, primaryAction: UIAction { [unowned self] _ in
+            calculator.press(key)
+            display.text = calculator.display
+        })
+        button.heightAnchor.constraint(equalToConstant: 72).isActive = true
+        return button
     }
 }
-

@@ -1,120 +1,112 @@
-//
-//  ViewController.swift
-//  SpeechApp
-//
-//  Created by Halil Özel on 20.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
-import UIKit
+import AVFoundation
 import Speech
+import UIKit
 
-class ViewController: UIViewController,SFSpeechRecognizerDelegate {
-    
-    @IBOutlet weak var textDetail: UITextView!
-    @IBOutlet weak var playButton: UIButton!
-    
-    // sesimizi anlayıp ekranda o kelimeleri gösterecek bir uygulamanın hazırlanması
-    let speechRecognizer = SFSpeechRecognizer()
-    let audioEngine = AVAudioEngine()
-    var recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
-    var recognitionTask = SFSpeechRecognitionTask()
-    
+/// Writes down what you say while you say it.
+final class ViewController: UIViewController {
+
+    private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+    private let audioEngine = AVAudioEngine()
+    private var request: SFSpeechAudioBufferRecognitionRequest?
+    private var task: SFSpeechRecognitionTask?
+
+    private let textLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Tap the button and say something"
+        label.font = .preferredFont(forTextStyle: .title2)
+        label.adjustsFontForContentSizeCategory = true
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        return label
+    }()
+
+    // The title changes, so it is only in the configuration. VoiceOver would keep reading the title of the action.
+    private lazy var recordButton = UIButton(
+        configuration: .filled(), primaryAction: UIAction { [unowned self] _ in toggle() }
+    )
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        speechRecognizer?.delegate = self
-        playButton.isEnabled = false
-        
-        // buttonların durumlarına göre neler ekranda gösterilecek onlar tanımlandı.
-        SFSpeechRecognizer.requestAuthorization { (izin) in
-            
-            OperationQueue.main.addOperation {
-                
-                switch izin{
-                    
-                case .authorized:
-                    self.playButton.setTitle("Kayda Başla", for: .normal)
-                    self.playButton.isEnabled = true
-                    
-                case .denied:
-                    self.playButton.setTitle("Lütfen izninizi kontrol ediniz", for: .normal)
-                    self.playButton.isEnabled = false
-                    
-                case .notDetermined:
-                    self.playButton.setTitle("Lütfen izin veriniz.", for: .normal)
-                    self.playButton.isEnabled = false
-                    
-                default:
-                    break
-                    
-                }
-            }
+        recordButton.configuration?.title = "Start"
+        title = "Dictation"
+        view.backgroundColor = .systemBackground
+        let stack = UIStackView(arrangedSubviews: [textLabel, recordButton])
+        stack.axis = .vertical
+        stack.spacing = 20
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+        ])
+    }
+
+    private func toggle() {
+        if audioEngine.isRunning {
+            stop()
+        } else {
+            Task { await start() }
         }
     }
-    
-    
-    // butona tıklanınca yapılacak işlemler
-    @IBAction func playClicked(_ sender: Any) {
-        
-        // çalışırken yapılan işlemler neler olacak
-        if audioEngine.isRunning{
-            
-            audioEngine.stop() // durdur.
-            recognitionRequest.endAudio() // sonlandır.
-            recognitionTask.cancel() // iptal et.
-            audioEngine.inputNode.removeTap(onBus: 0) // değeri sıfırlandı.
-            
-            self.playButton.setTitle("Kayda Başla", for: .normal) // button yazısı
-            
-            
-            // çalışmadan önce gerekli ayarlar yapılıyor.
-        }else{
-            self.playButton.setTitle("Kayıt durdu.", for: .normal)
-            
-            do{
-                // kayot işlemleri için hazırlıklar yapılıyor.
-                let audioSession = AVAudioSession.sharedInstance()
-                try audioSession.setCategory(AVAudioSessionCategoryRecord)
-                try audioSession.setMode(AVAudioSessionModeMeasurement)
-                try audioSession.setActive(true,with: .notifyOthersOnDeactivation)
-                
-                let inputMode = audioEngine.inputNode // mode olusturma
-                
-                recognitionRequest.shouldReportPartialResults = true
-                
-                // task ile ilgili olaylar
-                recognitionTask = (speechRecognizer?.recognitionTask(with: recognitionRequest, resultHandler: { (result, error) in
-                    
-                    if error == nil{ // hata yoksa
-                        
-                        if result != nil{ // sonuc bos degilse
-                            
-                            // ekranda söylenen kelimeleri yazdır.
-                            self.textDetail.text = result?.bestTranscription.formattedString
-                            
-                            if (result?.isFinal)!{ // bitmiş ise
-                                self.audioEngine.stop() // durdur.
-                                inputMode.removeTap(onBus: 0) // sıfırla
-                            }
-                        }
-                    }
-                    
-                }))!
-                
-                let recordingFormat = inputMode.outputFormat(forBus: 0) // kaytıt formatı
-                
-                inputMode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat, block: { (buffer, time) in
-                    self.recognitionRequest.append(buffer) // buffer ekleme
-                })
-                
-                audioEngine.prepare() // hazırlama
-                
-                try audioEngine.start() // kayıda basla
-                
-            }catch{
-                print("error") // hata mesajı
-            }
+
+    private func start() async {
+        let speech = await withCheckedContinuation { continuation in
+            SFSpeechRecognizer.requestAuthorization { @Sendable in continuation.resume(returning: $0) }
         }
+        guard speech == .authorized, await AVAudioApplication.requestRecordPermission() else {
+            textLabel.text = "Allow the microphone and speech recognition in the Settings app."
+            return
+        }
+        guard let recognizer, recognizer.isAvailable else {
+            textLabel.text = "Speech recognition is not available right now."
+            return
+        }
+        do {
+            try listen(with: recognizer)
+            textLabel.text = "Listening …"
+            recordButton.configuration?.title = "Stop"
+        } catch {
+            stop()
+            textLabel.text = error.localizedDescription
+        }
+    }
+
+    private func listen(with recognizer: SFSpeechRecognizer) throws {
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.record, mode: .measurement, options: .duckOthers)
+        try session.setActive(true, options: .notifyOthersOnDeactivation)
+
+        // A request can be used only once.
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        self.request = request
+
+        let input = audioEngine.inputNode
+        let format = input.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0 else { throw MicrophoneError() }
+        // The audio thread calls this block, not the main thread.
+        nonisolated(unsafe) let target = request
+        input.installTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable buffer, _ in target.append(buffer) }
+        audioEngine.prepare()
+        try audioEngine.start()
+
+        task = recognizer.recognitionTask(with: request) { [weak self] result, error in
+            if let result { self?.textLabel.text = result.bestTranscription.formattedString }
+            if error != nil || result?.isFinal == true { self?.stop() }
+        }
+    }
+
+    private func stop() {
+        audioEngine.stop()
+        audioEngine.inputNode.removeTap(onBus: 0)
+        request?.endAudio()
+        request = nil
+        task = nil
+        recordButton.configuration?.title = "Start"
     }
 }
 
+struct MicrophoneError: LocalizedError {
+    var errorDescription: String? { "There is no microphone." }
+}

@@ -3,29 +3,23 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		9FD8191D20EE3A11004893BF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD8191C20EE3A11004893BF /* AppDelegate.swift */; };
-		9FD8191F20EE3A11004893BF /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD8191E20EE3A11004893BF /* ViewController.swift */; };
-		9FD8192220EE3A11004893BF /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9FD8192020EE3A11004893BF /* Main.storyboard */; };
-		9FD8192420EE3A14004893BF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9FD8192320EE3A14004893BF /* Assets.xcassets */; };
-		9FD8192720EE3A14004893BF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9FD8192520EE3A14004893BF /* LaunchScreen.storyboard */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
-		9FD8191920EE3A11004893BF /* TouchID.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TouchID.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		9FD8191C20EE3A11004893BF /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		9FD8191E20EE3A11004893BF /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		9FD8192120EE3A11004893BF /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		9FD8192320EE3A14004893BF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		9FD8192620EE3A14004893BF /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		9FD8192820EE3A14004893BF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F012701458171662B83CD3BD /* TouchID.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TouchID.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DBC4B51AD1C1EB8DD88A9DD1 /* TouchID */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TouchID;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
-		9FD8191620EE3A11004893BF /* Frameworks */ = {
+		0E9E54E26D24E87B6DE00C5C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -35,279 +29,165 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		9FD8191020EE3A11004893BF = {
+		8AC8CAF29430B63F43FDC847 = {
 			isa = PBXGroup;
 			children = (
-				9FD8191B20EE3A11004893BF /* TouchID */,
-				9FD8191A20EE3A11004893BF /* Products */,
+				DBC4B51AD1C1EB8DD88A9DD1 /* TouchID */,
+				989E87DA52CC938B688A89C9 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		9FD8191A20EE3A11004893BF /* Products */ = {
+		989E87DA52CC938B688A89C9 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				9FD8191920EE3A11004893BF /* TouchID.app */,
+				F012701458171662B83CD3BD /* TouchID.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		9FD8191B20EE3A11004893BF /* TouchID */ = {
-			isa = PBXGroup;
-			children = (
-				9FD8191C20EE3A11004893BF /* AppDelegate.swift */,
-				9FD8191E20EE3A11004893BF /* ViewController.swift */,
-				9FD8192020EE3A11004893BF /* Main.storyboard */,
-				9FD8192320EE3A14004893BF /* Assets.xcassets */,
-				9FD8192520EE3A14004893BF /* LaunchScreen.storyboard */,
-				9FD8192820EE3A14004893BF /* Info.plist */,
-			);
-			path = TouchID;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		9FD8191820EE3A11004893BF /* TouchID */ = {
+		552F57D8A0BB47BFE3AA3A07 /* TouchID */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9FD8192B20EE3A14004893BF /* Build configuration list for PBXNativeTarget "TouchID" */;
+			buildConfigurationList = 1FB9EA6BE6D20B6E8AE1E942 /* Build configuration list for PBXNativeTarget "TouchID" */;
 			buildPhases = (
-				9FD8191520EE3A11004893BF /* Sources */,
-				9FD8191620EE3A11004893BF /* Frameworks */,
-				9FD8191720EE3A11004893BF /* Resources */,
+				2872F086DF1739F1DB14C206 /* Sources */,
+				0E9E54E26D24E87B6DE00C5C /* Frameworks */,
+				D6E561E2B523A830F85D038E /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				DBC4B51AD1C1EB8DD88A9DD1 /* TouchID */,
+			);
 			name = TouchID;
+			packageProductDependencies = (
+			);
 			productName = TouchID;
-			productReference = 9FD8191920EE3A11004893BF /* TouchID.app */;
+			productReference = F012701458171662B83CD3BD /* TouchID.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		9FD8191120EE3A11004893BF /* Project object */ = {
+		60B928A52D22984AF52F3E82 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 0940;
-				LastUpgradeCheck = 1500;
-				ORGANIZATIONNAME = "Halil Özel";
-				TargetAttributes = {
-					9FD8191820EE3A11004893BF = {
-						CreatedOnToolsVersion = 9.4.1;
-					};
-				};
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
 			};
-			buildConfigurationList = 9FD8191420EE3A11004893BF /* Build configuration list for PBXProject "TouchID" */;
-			compatibilityVersion = "Xcode 9.3";
+			buildConfigurationList = B87B98976112C354DCD68496 /* Build configuration list for PBXProject "TouchID" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 9FD8191020EE3A11004893BF;
-			productRefGroup = 9FD8191A20EE3A11004893BF /* Products */;
+			mainGroup = 8AC8CAF29430B63F43FDC847;
+			packageReferences = (
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 989E87DA52CC938B688A89C9 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				9FD8191820EE3A11004893BF /* TouchID */,
+				552F57D8A0BB47BFE3AA3A07 /* TouchID */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		9FD8191720EE3A11004893BF /* Resources */ = {
+		D6E561E2B523A830F85D038E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9FD8192720EE3A14004893BF /* LaunchScreen.storyboard in Resources */,
-				9FD8192420EE3A14004893BF /* Assets.xcassets in Resources */,
-				9FD8192220EE3A11004893BF /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		9FD8191520EE3A11004893BF /* Sources */ = {
+		2872F086DF1739F1DB14C206 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9FD8191F20EE3A11004893BF /* ViewController.swift in Sources */,
-				9FD8191D20EE3A11004893BF /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		9FD8192020EE3A11004893BF /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				9FD8192120EE3A11004893BF /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
-		9FD8192520EE3A14004893BF /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				9FD8192620EE3A14004893BF /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
-
 /* Begin XCBuildConfiguration section */
-		9FD8192920EE3A14004893BF /* Debug */ = {
+		285553F5CF75A2DBEE366CFE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				MTL_ENABLE_DEBUG_INFO = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
-		9FD8192A20EE3A14004893BF /* Release */ = {
+		7F87D4A2F6D996C96A98BAE2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		9FD8192C20EE3A14004893BF /* Debug */ = {
+		A33FA929BC0FAB38D0146444 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 8Q29ZWM92L;
-				INFOPLIST_FILE = TouchID/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Face ID unlocks the example.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.TouchID;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		9FD8192D20EE3A14004893BF /* Release */ = {
+		2CB4A9F7E97DB12FBCBF2E22 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 8Q29ZWM92L;
-				INFOPLIST_FILE = TouchID/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Face ID unlocks the example.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.TouchID;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -315,25 +195,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		9FD8191420EE3A11004893BF /* Build configuration list for PBXProject "TouchID" */ = {
+		B87B98976112C354DCD68496 /* Build configuration list for PBXProject "TouchID" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9FD8192920EE3A14004893BF /* Debug */,
-				9FD8192A20EE3A14004893BF /* Release */,
+				285553F5CF75A2DBEE366CFE /* Debug */,
+				7F87D4A2F6D996C96A98BAE2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9FD8192B20EE3A14004893BF /* Build configuration list for PBXNativeTarget "TouchID" */ = {
+		1FB9EA6BE6D20B6E8AE1E942 /* Build configuration list for PBXNativeTarget "TouchID" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9FD8192C20EE3A14004893BF /* Debug */,
-				9FD8192D20EE3A14004893BF /* Release */,
+				A33FA929BC0FAB38D0146444 /* Debug */,
+				2CB4A9F7E97DB12FBCBF2E22 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 9FD8191120EE3A11004893BF /* Project object */;
+	rootObject = 60B928A52D22984AF52F3E82 /* Project object */;
 }

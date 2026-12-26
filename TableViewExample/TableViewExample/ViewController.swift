@@ -1,74 +1,48 @@
-//
-//  ViewController.swift
-//  TableViewExample
-//
-//  Updated by Halil Özel on 16.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
 import UIKit
 
-class ViewController: UIViewController,UITableViewDataSource,UITableViewDelegate {
-    
-    @IBOutlet weak var tableView: UITableView!
-    
-    var teamsAraay = [Teams]() // Teams sınıfından bir aray oluşturma
-    
-    var chosenTeam = Teams()
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        
-        tableView.delegate = self
-        tableView.dataSource = self
-        
-        let bjk = Teams()
-        bjk.name = "Beşiktaş"
-        bjk.date = "1903"
-        bjk.image = UIImage(named: "bjk.jpg")!
-        
-        let fb = Teams()
-        fb.name = "Fenerbahçe"
-        fb.date = "1907"
-        fb.image = UIImage(named: "fb.jpg")!
-        
-        let gs = Teams()
-        gs.name = "Galatasaray"
-        gs.date = "1905"
-        gs.image = UIImage(named: "gs.jpg")!
-        
-        let ts = Teams()
-        ts.name = "Trabzonspor"
-        ts.date = "1967"
-        ts.image = UIImage(named: "ts.png")!
-        
-        teamsAraay.append(bjk)
-        teamsAraay.append(fb)
-        teamsAraay.append(gs)
-        teamsAraay.append(ts)
-    }
-    
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return teamsAraay.count // array boyutu kadar oluştur.
-    }
-    
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = UITableViewCell()
-        cell.textLabel?.text = teamsAraay[indexPath.row].name // array içindeki name değeri
-        return cell
-    }
-    
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        chosenTeam = teamsAraay[indexPath.row]
-        self.performSegue(withIdentifier: "toDetailsVC", sender: nil)
-    }
-    
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == "toDetailsVC"{
-            
-            let destinationVC = segue.destination as! detailsVC
-            destinationVC.selectedTeams = self.chosenTeam
-        }
+struct Team {
+    let name: String
+    let year: Int
+    let colors: [UIColor]
+
+    static let all = [
+        Team(name: "Beşiktaş", year: 1903, colors: [.black, .white]),
+        Team(name: "Fenerbahçe", year: 1907, colors: [.systemYellow, .blue]),
+        Team(name: "Galatasaray", year: 1905, colors: [.systemRed, .systemYellow]),
+        Team(name: "Trabzonspor", year: 1967, colors: [.purple, .systemCyan]),
+    ]
+
+    /// A shield in the two colors of the club.
+    var shield: UIImage? {
+        UIImage(systemName: "shield.lefthalf.filled", withConfiguration: UIImage.SymbolConfiguration(paletteColors: colors))
     }
 }
 
+/// A list of clubs. A tap opens the details.
+final class ViewController: UITableViewController {
+
+    private let teams = Team.all
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "Football clubs"
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "Team")
+    }
+
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        teams.count
+    }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "Team", for: indexPath)
+        var content = cell.defaultContentConfiguration()
+        content.text = teams[indexPath.row].name
+        cell.contentConfiguration = content
+        cell.accessoryType = .disclosureIndicator
+        return cell
+    }
+
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        show(TeamViewController(team: teams[indexPath.row]), sender: self)
+    }
+}

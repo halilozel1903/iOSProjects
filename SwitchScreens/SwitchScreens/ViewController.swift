@@ -1,34 +1,40 @@
-//
-//  ViewController.swift
-//  SwitchScreens
-//
-//  Updated by Halil Özel on 19.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
 import UIKit
 
-class ViewController: UIViewController {
-    
-    @IBAction func ikinciEkranaGit(_ sender: Any) {
-        let vc = self.storyboard?.instantiateViewController(withIdentifier: "SecondStoryboardID")
-        self.show(vc!, sender: nil)
-    }
-    
-    @IBAction func ucuncuEkranaGit(_ sender: Any) {
-        let vc = self.storyboard?.instantiateViewController(withIdentifier: "ThirdStoryboardID")
-        
-        self.present(vc!, animated: true, completion: nil)
-    }
-    
+/// Opens two screens as sheets. The second one takes only half of the screen.
+final class ViewController: UIViewController {
+
+    private lazy var secondButton = UIButton(
+        configuration: .filled(), primaryAction: UIAction(title: "Second screen") { [unowned self] _ in
+            show("Second screen", color: .systemTeal, detents: [.large()])
+        }
+    )
+
+    private lazy var thirdButton = UIButton(
+        configuration: .filled(), primaryAction: UIAction(title: "Third screen") { [unowned self] _ in
+            show("Third screen", color: .systemOrange, detents: [.medium(), .large()])
+        }
+    )
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view, typically from a nib.
+        title = "First screen"
+        view.backgroundColor = .systemBackground
+        let stack = UIStackView(arrangedSubviews: [secondButton, thirdButton])
+        stack.axis = .vertical
+        stack.spacing = 20
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+        ])
     }
-    
-    override func didReceiveMemoryWarning() {
-        super.didReceiveMemoryWarning()
-        // Dispose of any resources that can be recreated.
+
+    private func show(_ name: String, color: UIColor, detents: [UISheetPresentationController.Detent]) {
+        let controller = SheetViewController(name: name, color: color)
+        controller.sheetPresentationController?.detents = detents
+        controller.sheetPresentationController?.prefersGrabberVisible = true
+        present(controller, animated: true)
     }
 }
-

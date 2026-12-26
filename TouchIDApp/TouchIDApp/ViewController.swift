@@ -1,49 +1,50 @@
-//
-//  ViewController.swift
-//  TouchIDApp
-//
-//  Refactored by Halil Özel on 15.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
-import UIKit
 import LocalAuthentication
+import UIKit
 
-class ViewController: UIViewController {
-    
-    let authContext = LAContext()
-    var error : NSError?
-    
+/// Hides pictures until the owner of the phone unlocks them. The passcode works when biometrics don't.
+final class ViewController: UIViewController {
+
+    private let messageLabel: UILabel = {
+        let label = UILabel()
+        label.text = "The pictures are locked"
+        label.font = .preferredFont(forTextStyle: .title2)
+        label.adjustsFontForContentSizeCategory = true
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        return label
+    }()
+
+    private lazy var unlockButton = UIButton(
+        configuration: .filled(), primaryAction: UIAction(title: "Show the pictures") { [unowned self] _ in unlock() }
+    )
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view, typically from a nib.
+        title = "Locked Gallery"
+        view.backgroundColor = .systemBackground
+        let stack = UIStackView(arrangedSubviews: [messageLabel, unlockButton])
+        stack.axis = .vertical
+        stack.spacing = 20
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+        ])
     }
-    
-    
-    @IBAction func showPhoto(_ sender: Any) {
-        
-        // eğer touch id özelliği varsa aşağıdaki işlemleri yap
-        if authContext.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error){
-            
-            //parmak izini kontrol etme ve mesaj verme
-            authContext.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: "fotolarına erişmemiz gerekiyor.") { (success, error) in
-                
-                if error == nil{ // hata yoksa
-                    
-                    if success == true{ // işlemler başarılı ise
-                        
-                        // resimlerin bulunduğu sayfaya geç
-                        let vc = self.storyboard?.instantiateViewController(withIdentifier: "PhotosStoryboardID")
-                        self.show(vc!, sender: self)
-                    }else{ // parmak izi hatalı ise
-                        print("parmak iziniz uymadı.") // mesaj yazdır.
-                    }
-                }
+
+    private func unlock() {
+        Task {
+            do {
+                try await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Opens the gallery.")
+                messageLabel.text = "The pictures are locked"
+                show(GalleryViewController(), sender: self)
+            } catch LAError.passcodeNotSet {
+                messageLabel.text = "Set a passcode in Settings first"
+            } catch {
+                messageLabel.text = error.localizedDescription
             }
-            
-        }else{ // touch id özelliği yoksa aşağıdaki işlemleri yap
-            print("Touch id özelliği bulunamadı !!!")
         }
     }
 }
-

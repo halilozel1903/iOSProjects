@@ -1,0 +1,21 @@
+# XcodeGen project for the UI tests. It drives the installed app by its bundle identifier.
+name: UITests
+options:
+  bundleIdPrefix: com.halil.ozel.uitests
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  SWIFT_VERSION: "6.0"
+  GENERATE_INFOPLIST_FILE: YES
+targets:
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+schemes:
+  UITests:
+    build:
+      targets:
+        UITests: [test]
+    test:
+      targets: [UITests]

@@ -1,67 +1,59 @@
-//
-//  ViewController.swift
-//  SwipeAndShakeApp
-//
-//  Updated by Halil Özel on 19.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
 import UIKit
 
-class ViewController: UIViewController {
-    
+/// Reacts to swipes and to shaking the phone.
+final class ViewController: UIViewController {
+
+    private let symbolLabel: UILabel = {
+        let label = UILabel()
+        label.text = "👋"
+        label.font = .preferredFont(forTextStyle: .largeTitle)
+        label.adjustsFontForContentSizeCategory = true
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        return label
+    }()
+
+    private let textLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Swipe left or right, or shake the phone"
+        label.font = .preferredFont(forTextStyle: .title2)
+        label.adjustsFontForContentSizeCategory = true
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        return label
+    }()
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        // sağdan sola kaydırma işlemi
-        let swipeRight = UISwipeGestureRecognizer(target: self, action: #selector(swipped(gesture:)))
-        swipeRight.direction = UISwipeGestureRecognizerDirection.right
-        self.view.addGestureRecognizer(swipeRight)
-        
-        
-        // soldan sağa kaydırma işlemi
-        let swipeLeft = UISwipeGestureRecognizer(target: self, action: #selector(swipped(gesture:)))
-        swipeLeft.direction = UISwipeGestureRecognizerDirection.left
-        self.view.addGestureRecognizer(swipeLeft)
-        
-        
-        // yukarıdan  aşağı kaydırma işlemi
-        let swipeUp = UISwipeGestureRecognizer(target: self, action: #selector(swipped(gesture:)))
-        swipeUp.direction = UISwipeGestureRecognizerDirection.up
-        self.view.addGestureRecognizer(swipeUp)
-        
-        
-        // aşağıdan  yukarıya kaydırma işlemi
-        let swipeDown = UISwipeGestureRecognizer(target: self, action: #selector(swipped(gesture:)))
-        swipeDown.direction = UISwipeGestureRecognizerDirection.down
-        self.view.addGestureRecognizer(swipeDown)
-    }
-    
-    
-    // uygulamayı titretme işlemi
-    override func motionEnded(_ motion:UIEventSubtype, with event: UIEvent?){
-        
-        if event?.subtype == UIEventSubtype.motionShake{
-            print("cihaz sallandı")
+        title = "Swipe and Shake"
+        view.backgroundColor = .systemBackground
+        symbolLabel.font = .systemFont(ofSize: 96)
+        let stack = UIStackView(arrangedSubviews: [symbolLabel, textLabel])
+        stack.axis = .vertical
+        stack.spacing = 20
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+        ])
+        for direction in [UISwipeGestureRecognizer.Direction.left, .right] {
+            let recognizer = UISwipeGestureRecognizer(target: self, action: #selector(swiped))
+            recognizer.direction = direction
+            view.addGestureRecognizer(recognizer)
         }
     }
-    
-    
-    // kaydırma hareketlerinin ayrıştırılması
-    @objc func swipped(gesture:UIGestureRecognizer){
-        
-        if let swipeGesture = gesture as? UISwipeGestureRecognizer{
-            
-            if swipeGesture.direction == UISwipeGestureRecognizerDirection.left{
-                print("soldan sağa ")
-            }else if swipeGesture.direction == UISwipeGestureRecognizerDirection.right{
-                print("sağdan sola")
-            }else if swipeGesture.direction == UISwipeGestureRecognizerDirection.up{
-                print("yukarıdan aşağı")
-            }else if swipeGesture.direction == UISwipeGestureRecognizerDirection.down{
-                print("aşağıdan yukarı")
-            }
-        }
+
+    @objc private func swiped(_ recognizer: UISwipeGestureRecognizer) {
+        symbolLabel.text = recognizer.direction == .left ? "👈" : "👉"
+        textLabel.text = recognizer.direction == .left ? "Swiped left" : "Swiped right"
+    }
+
+    // The simulator shakes with Device, Shake.
+    override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
+        guard motion == .motionShake else { return super.motionEnded(motion, with: event) }
+        symbolLabel.text = "🫨"
+        textLabel.text = "Shaken"
     }
 }
-

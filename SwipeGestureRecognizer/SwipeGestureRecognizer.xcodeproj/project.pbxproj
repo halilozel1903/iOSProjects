@@ -3,29 +3,23 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		9F25C92621125E4000F8CF6C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F25C92521125E4000F8CF6C /* AppDelegate.swift */; };
-		9F25C92821125E4000F8CF6C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F25C92721125E4000F8CF6C /* ViewController.swift */; };
-		9F25C92B21125E4000F8CF6C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F25C92921125E4000F8CF6C /* Main.storyboard */; };
-		9F25C92D21125E4200F8CF6C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F25C92C21125E4200F8CF6C /* Assets.xcassets */; };
-		9F25C93021125E4200F8CF6C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F25C92E21125E4200F8CF6C /* LaunchScreen.storyboard */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
-		9F25C92221125E4000F8CF6C /* SwipeGestureRecognizer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwipeGestureRecognizer.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		9F25C92521125E4000F8CF6C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		9F25C92721125E4000F8CF6C /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		9F25C92A21125E4000F8CF6C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		9F25C92C21125E4200F8CF6C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		9F25C92F21125E4200F8CF6C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		9F25C93121125E4200F8CF6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		190CD78552C5C4A4F1F38D54 /* SwipeGestureRecognizer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwipeGestureRecognizer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		889A2BE1827B28FB50718BB3 /* SwipeGestureRecognizer */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SwipeGestureRecognizer;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
-		9F25C91F21125E4000F8CF6C /* Frameworks */ = {
+		3D4A46681334A0E4415D54A5 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -35,279 +29,163 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		9F25C91921125E4000F8CF6C = {
+		DE8C0C2534A574B2F29188A1 = {
 			isa = PBXGroup;
 			children = (
-				9F25C92421125E4000F8CF6C /* SwipeGestureRecognizer */,
-				9F25C92321125E4000F8CF6C /* Products */,
+				889A2BE1827B28FB50718BB3 /* SwipeGestureRecognizer */,
+				3F269E2BE9653204ED32F87B /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		9F25C92321125E4000F8CF6C /* Products */ = {
+		3F269E2BE9653204ED32F87B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				9F25C92221125E4000F8CF6C /* SwipeGestureRecognizer.app */,
+				190CD78552C5C4A4F1F38D54 /* SwipeGestureRecognizer.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		9F25C92421125E4000F8CF6C /* SwipeGestureRecognizer */ = {
-			isa = PBXGroup;
-			children = (
-				9F25C92521125E4000F8CF6C /* AppDelegate.swift */,
-				9F25C92721125E4000F8CF6C /* ViewController.swift */,
-				9F25C92921125E4000F8CF6C /* Main.storyboard */,
-				9F25C92C21125E4200F8CF6C /* Assets.xcassets */,
-				9F25C92E21125E4200F8CF6C /* LaunchScreen.storyboard */,
-				9F25C93121125E4200F8CF6C /* Info.plist */,
-			);
-			path = SwipeGestureRecognizer;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		9F25C92121125E4000F8CF6C /* SwipeGestureRecognizer */ = {
+		E4DE3A484F2FDB27DDB205FE /* SwipeGestureRecognizer */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9F25C93421125E4200F8CF6C /* Build configuration list for PBXNativeTarget "SwipeGestureRecognizer" */;
+			buildConfigurationList = 7EA168F7DDFE88C43044BC7B /* Build configuration list for PBXNativeTarget "SwipeGestureRecognizer" */;
 			buildPhases = (
-				9F25C91E21125E4000F8CF6C /* Sources */,
-				9F25C91F21125E4000F8CF6C /* Frameworks */,
-				9F25C92021125E4000F8CF6C /* Resources */,
+				C19C033A4EB7BF15E88815D1 /* Sources */,
+				3D4A46681334A0E4415D54A5 /* Frameworks */,
+				6345C8F15D25D16E18A831A3 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				889A2BE1827B28FB50718BB3 /* SwipeGestureRecognizer */,
+			);
 			name = SwipeGestureRecognizer;
+			packageProductDependencies = (
+			);
 			productName = SwipeGestureRecognizer;
-			productReference = 9F25C92221125E4000F8CF6C /* SwipeGestureRecognizer.app */;
+			productReference = 190CD78552C5C4A4F1F38D54 /* SwipeGestureRecognizer.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		9F25C91A21125E4000F8CF6C /* Project object */ = {
+		4BACB77BC19722BE5803C91C /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 0940;
-				LastUpgradeCheck = 1500;
-				ORGANIZATIONNAME = "Halil Özel";
-				TargetAttributes = {
-					9F25C92121125E4000F8CF6C = {
-						CreatedOnToolsVersion = 9.4.1;
-					};
-				};
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
 			};
-			buildConfigurationList = 9F25C91D21125E4000F8CF6C /* Build configuration list for PBXProject "SwipeGestureRecognizer" */;
-			compatibilityVersion = "Xcode 9.3";
+			buildConfigurationList = 3764A999EC711CEA8822928B /* Build configuration list for PBXProject "SwipeGestureRecognizer" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 9F25C91921125E4000F8CF6C;
-			productRefGroup = 9F25C92321125E4000F8CF6C /* Products */;
+			mainGroup = DE8C0C2534A574B2F29188A1;
+			packageReferences = (
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3F269E2BE9653204ED32F87B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				9F25C92121125E4000F8CF6C /* SwipeGestureRecognizer */,
+				E4DE3A484F2FDB27DDB205FE /* SwipeGestureRecognizer */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		9F25C92021125E4000F8CF6C /* Resources */ = {
+		6345C8F15D25D16E18A831A3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9F25C93021125E4200F8CF6C /* LaunchScreen.storyboard in Resources */,
-				9F25C92D21125E4200F8CF6C /* Assets.xcassets in Resources */,
-				9F25C92B21125E4000F8CF6C /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		9F25C91E21125E4000F8CF6C /* Sources */ = {
+		C19C033A4EB7BF15E88815D1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9F25C92821125E4000F8CF6C /* ViewController.swift in Sources */,
-				9F25C92621125E4000F8CF6C /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		9F25C92921125E4000F8CF6C /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				9F25C92A21125E4000F8CF6C /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
-		9F25C92E21125E4200F8CF6C /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				9F25C92F21125E4200F8CF6C /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
-
 /* Begin XCBuildConfiguration section */
-		9F25C93221125E4200F8CF6C /* Debug */ = {
+		96AAB7F006AB94B4ADAD5A81 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				MTL_ENABLE_DEBUG_INFO = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
-		9F25C93321125E4200F8CF6C /* Release */ = {
+		8B48F767D7DE2F0855062F7B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		9F25C93521125E4200F8CF6C /* Debug */ = {
+		E9BDA2E7CD069AEC997C567D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 8Q29ZWM92L;
-				INFOPLIST_FILE = SwipeGestureRecognizer/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.SwipeGestureRecognizer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		9F25C93621125E4200F8CF6C /* Release */ = {
+		009921C21B9E99FBA40A244F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 8Q29ZWM92L;
-				INFOPLIST_FILE = SwipeGestureRecognizer/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.SwipeGestureRecognizer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -315,25 +193,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		9F25C91D21125E4000F8CF6C /* Build configuration list for PBXProject "SwipeGestureRecognizer" */ = {
+		3764A999EC711CEA8822928B /* Build configuration list for PBXProject "SwipeGestureRecognizer" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9F25C93221125E4200F8CF6C /* Debug */,
-				9F25C93321125E4200F8CF6C /* Release */,
+				96AAB7F006AB94B4ADAD5A81 /* Debug */,
+				8B48F767D7DE2F0855062F7B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9F25C93421125E4200F8CF6C /* Build configuration list for PBXNativeTarget "SwipeGestureRecognizer" */ = {
+		7EA168F7DDFE88C43044BC7B /* Build configuration list for PBXNativeTarget "SwipeGestureRecognizer" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9F25C93521125E4200F8CF6C /* Debug */,
-				9F25C93621125E4200F8CF6C /* Release */,
+				E9BDA2E7CD069AEC997C567D /* Debug */,
+				009921C21B9E99FBA40A244F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 9F25C91A21125E4000F8CF6C /* Project object */;
+	rootObject = 4BACB77BC19722BE5803C91C /* Project object */;
 }

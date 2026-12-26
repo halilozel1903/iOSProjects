@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nnn-vc-001">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="nnn-sc-001">
+            <objects>
+                <navigationController id="nnn-vc-001" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nnn-nb-001"/>
+                    <connections>
+                        <segue destination="aaa-vc-001" kind="relationship" relationship="rootViewController" id="nnn-sg-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nnn-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+        <!--First screen-->
+        <scene sceneID="aaa-sc-001">
+            <objects>
+                <viewController id="aaa-vc-001" customClass="ViewController" customModule="Segues" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="aaa-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="aaa-st-001">
+                                <subviews>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Your name" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aaa-tf-001">
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <textInputTraits key="textInputTraits" textContentType="given-name"/>
+                                    </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="aaa-bt-001">
+                                        <state key="normal" title="Next screen"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Next screen"/>
+                                        <connections>
+                                            <segue destination="bbb-vc-001" kind="show" identifier="showSecond" id="aaa-sg-001"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aaa-lb-001">
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle3"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="aaa-sa-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="aaa-st-001" firstAttribute="centerY" secondItem="aaa-sa-001" secondAttribute="centerY" id="aaa-c1-001"/>
+                            <constraint firstItem="aaa-st-001" firstAttribute="leading" secondItem="aaa-sa-001" secondAttribute="leading" constant="24" id="aaa-c2-001"/>
+                            <constraint firstItem="aaa-sa-001" firstAttribute="trailing" secondItem="aaa-st-001" secondAttribute="trailing" constant="24" id="aaa-c3-001"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="First screen" id="aaa-ni-001"/>
+                    <connections>
+                        <outlet property="nameField" destination="aaa-tf-001" id="aaa-o1-001"/>
+                        <outlet property="messageLabel" destination="aaa-lb-001" id="aaa-o2-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="aaa-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="800" y="0.0"/>
+        </scene>
+        <!--Second screen-->
+        <scene sceneID="bbb-sc-001">
+            <objects>
+                <viewController id="bbb-vc-001" customClass="SecondViewController" customModule="Segues" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="bbb-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="bbb-st-001">
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Hello" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bbb-lb-001">
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="bbb-bt-001">
+                                        <state key="normal" title="Back to the first"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Back to the first"/>
+                                        <connections>
+                                            <segue destination="bbb-ex-001" kind="unwind" unwindAction="backToFirstScreen:" id="bbb-sg-001"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="bbb-sa-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="bbb-st-001" firstAttribute="centerY" secondItem="bbb-sa-001" secondAttribute="centerY" id="bbb-c1-001"/>
+                            <constraint firstItem="bbb-st-001" firstAttribute="leading" secondItem="bbb-sa-001" secondAttribute="leading" constant="24" id="bbb-c2-001"/>
+                            <constraint firstItem="bbb-sa-001" firstAttribute="trailing" secondItem="bbb-st-001" secondAttribute="trailing" constant="24" id="bbb-c3-001"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Second screen" id="bbb-ni-001"/>
+                    <connections>
+                        <outlet property="nameLabel" destination="bbb-lb-001" id="bbb-o1-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="bbb-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <exit id="bbb-ex-001" userLabel="Exit" sceneMemberID="exit"/>
+            </objects>
+            <point key="canvasLocation" x="1600" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

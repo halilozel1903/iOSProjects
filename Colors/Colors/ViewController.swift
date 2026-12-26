@@ -1,46 +1,38 @@
-//
-//  ViewController.swift
-//  Colors
-//
-//  Updated by Halil Özel on 15.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
 import UIKit
 
-class ViewController: UIViewController {
-    
+/// Buttons that change the background color.
+final class ViewController: UIViewController {
+
+    private let colors: [(name: String, color: UIColor)] = [
+        ("Green", .systemGreen), ("Yellow", .systemYellow), ("Red", .systemRed),
+        ("Blue", .systemBlue), ("Orange", .systemOrange), ("Gray", .systemGray),
+    ]
+
     override func viewDidLoad() {
         super.viewDidLoad()
+        title = "Colors"
+        view.backgroundColor = .systemBackground
+        let buttons = colors.map { name, color in
+            var configuration = UIButton.Configuration.filled()
+            configuration.baseBackgroundColor = .secondarySystemBackground
+            configuration.baseForegroundColor = .label
+            configuration.image = UIImage(systemName: "circle.fill")?.withTintColor(color, renderingMode: .alwaysOriginal)
+            configuration.imagePadding = 8
+            configuration.title = name
+            configuration.buttonSize = .large
+            return UIButton(configuration: configuration, primaryAction: UIAction { [unowned self] _ in
+                UIView.animate(withDuration: 0.3) { self.view.backgroundColor = color }
+            })
+        }
+        let stack = UIStackView(arrangedSubviews: buttons)
+        stack.axis = .vertical
+        stack.spacing = 12
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+        ])
     }
-    
-    
-    @IBAction func greenClicked(_ sender: Any) {
-        view.backgroundColor = UIColor.green // arka plan rengini yeşil yaptık.
-    }
-    
-    
-    @IBAction func yellowClicked(_ sender: Any) {
-        view.backgroundColor = UIColor.yellow // arka plan rengini sarı yaptık.
-    }
-    
-    
-    @IBAction func redClicked(_ sender: Any) {
-        view.backgroundColor = UIColor.red // arka plan rengini kırmızı yaptık.
-    }
-    
-    @IBAction func blueClicked(_ sender: Any) {
-        view.backgroundColor = UIColor.blue // arka plan rengini mavi yaptık.
-    }
-    
-    
-    @IBAction func orangeClicked(_ sender: Any) {
-        view.backgroundColor = UIColor.orange // arka plan rengini turuncu yaptık.
-    }
-    
-    @IBAction func grayClicked(_ sender: Any) {
-        view.backgroundColor = UIColor.gray // arka plan rengini gri yaptık.
-    }
-    
 }
-
