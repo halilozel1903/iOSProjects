@@ -33,6 +33,7 @@ final class ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        playButton.configuration?.title = "Start animation"
         title = "Animations"
         view.backgroundColor = .systemBackground
         let effects = UIStackView(arrangedSubviews: [fadeButton, slideButton, growButton])
