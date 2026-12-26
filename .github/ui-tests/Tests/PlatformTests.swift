@@ -83,7 +83,11 @@ final class PlatformTests: AppTestCase {
     /// Opens the app from the menu of its icon on the Home Screen.
     func testQuickActionApp() throws {
         open("QuickActionApp", expecting: "touch and hold")
-        XCUIDevice.shared.press(.home)
+        // The second press goes to the first page.
+        for _ in 1...2 {
+            XCUIDevice.shared.press(.home)
+            sleep(2)
+        }
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let icon = springboard.icons["QuickActionApp"].firstMatch
         XCTAssertTrue(icon.waitForExistence(timeout: 10))

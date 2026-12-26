@@ -39,8 +39,22 @@ xcrun simctl bootstatus "$DEVICE" -b > /dev/null
 xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
 # The keyboard explains itself the first time and would cover the apps.
 xcrun simctl spawn "$DEVICE" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
-# First, so its icon is on the first pages of the Home Screen for the test of the quick actions.
+
+command -v xcodegen > /dev/null || brew install --quiet xcodegen
+(cd .github/ui-tests && xcodegen generate --quiet)
+run_tests() {
+  if ! TEST_RUNNER_SCREENSHOTS="$PWD/screenshots" xcodebuild test "$1:UITests/PlatformTests/testQuickActionApp" \
+    -project .github/ui-tests/UITests.xcodeproj -scheme UITests -destination "id=$DEVICE" \
+    -derivedDataPath build/ui-tests -resultBundlePath "build/$2.xcresult" CODE_SIGNING_ALLOWED=NO -quiet; then
+    xcrun xcresulttool get test-results summary --path "build/$2.xcresult" | grep -E 'failureText|testName'
+    exit 1
+  fi
+}
+
+# The test of the quick actions needs the app's icon on the Home Screen, so it runs before the other apps fill it.
 xcrun simctl install "$DEVICE" build/QuickActionApp/Build/Products/Debug-iphonesimulator/QuickActionApp.app
+run_tests -only-testing quick-actions
+
 for app in build/*/Build/Products/Debug-iphonesimulator/*.app; do
   xcrun simctl install "$DEVICE" "$app"
 done
@@ -48,11 +62,4 @@ done
 xcrun simctl privacy "$DEVICE" grant location com.halil.ozel.MapView
 xcrun simctl location "$DEVICE" set 41.0256,28.9742
 
-command -v xcodegen > /dev/null || brew install --quiet xcodegen
-(cd .github/ui-tests && xcodegen generate --quiet)
-if ! TEST_RUNNER_SCREENSHOTS="$PWD/screenshots" xcodebuild test \
-  -project .github/ui-tests/UITests.xcodeproj -scheme UITests -destination "id=$DEVICE" \
-  -derivedDataPath build/ui-tests CODE_SIGNING_ALLOWED=NO -quiet; then
-  xcrun xcresulttool get test-results summary --path build/ui-tests/Logs/Test/*.xcresult | grep -E 'failureText|testName'
-  exit 1
-fi
+run_tests -skip-testing all-apps
