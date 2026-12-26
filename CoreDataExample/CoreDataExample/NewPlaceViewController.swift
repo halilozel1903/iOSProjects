@@ -99,8 +99,8 @@ extension NewPlaceViewController: PHPickerViewControllerDelegate {
     func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
         dismiss(animated: true)
         guard let provider = results.first?.itemProvider else { return }
-        provider.loadDataRepresentation(for: .image) { @Sendable data, _ in
-            Task { @MainActor [weak self] in self?.show(data) }
+        _ = provider.loadDataRepresentation(for: .image) { @Sendable data, _ in
+            Task { @MainActor in self.show(data) }
         }
     }
 }

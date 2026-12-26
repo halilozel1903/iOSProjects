@@ -7,7 +7,7 @@ import Vision
 final class ViewController: UIViewController {
 
     private let imageView: UIImageView = {
-        let imageView = UIImageView(image: UIImage(named: "sample.jpg"))
+        let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFit
         return imageView
     }()
@@ -40,7 +40,18 @@ final class ViewController: UIViewController {
             stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
         ])
         imageView.heightAnchor.constraint(equalToConstant: 320).isActive = true
-        classify()
+        Task { await loadExample() }
+    }
+
+    /// A photo to start with, from Lorem Picsum.
+    private func loadExample() async {
+        resultLabel.text = "Loading an example …"
+        do {
+            let (data, _) = try await URLSession.shared.data(from: URL(string: "https://picsum.photos/id/1015/900/600")!)
+            show(data)
+        } catch {
+            resultLabel.text = "Choose a photo of a place"
+        }
     }
 
     private func classify() {
@@ -79,8 +90,8 @@ extension ViewController: PHPickerViewControllerDelegate {
     func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
         dismiss(animated: true)
         guard let provider = results.first?.itemProvider else { return }
-        provider.loadDataRepresentation(for: .image) { @Sendable data, _ in
-            Task { @MainActor [weak self] in self?.show(data) }
+        _ = provider.loadDataRepresentation(for: .image) { @Sendable data, _ in
+            Task { @MainActor in self.show(data) }
         }
     }
 }

@@ -1,22 +1,6 @@
 import UIKit
 
-struct Place: Hashable {
-    let name: String
-    let image: String
-
-    static let istanbul = [
-        Place(name: "Süleymaniye Mosque", image: "image1"),
-        Place(name: "Maiden's Tower", image: "image2"),
-        Place(name: "Rumeli Fortress", image: "image3"),
-        Place(name: "Fatih Sultan Mehmet Bridge", image: "image4"),
-        Place(name: "Yıldız Park", image: "image5"),
-        Place(name: "Beylerbeyi Palace", image: "image6"),
-        Place(name: "Galata Tower", image: "image7"),
-        Place(name: "Princes' Islands", image: "image8"),
-    ]
-}
-
-/// Places of Istanbul in two columns. A tap opens the photo on a screen of its own.
+/// Places of Istanbul in two columns. A tap opens a larger picture.
 final class ViewController: UICollectionViewController {
 
     private let places = Place.istanbul
@@ -69,9 +53,11 @@ final class ViewController: UICollectionViewController {
 final class PlaceCell: UICollectionViewCell {
     private let imageView = UIImageView()
     private let label = UILabel()
+    private var loading: Task<Void, Never>?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
+        imageView.backgroundColor = .secondarySystemBackground
         imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         imageView.layer.cornerRadius = 12
@@ -91,8 +77,14 @@ final class PlaceCell: UICollectionViewCell {
     }
 
     func show(_ place: Place) {
-        imageView.image = UIImage(named: place.image)
         label.text = place.name
+        imageView.image = nil
+        // A cell is used again for another place. The old picture must not arrive late.
+        loading?.cancel()
+        loading = Task {
+            let image = try? await SatelliteImages.shared.image(of: place, size: CGSize(width: 200, height: 160))
+            if !Task.isCancelled { imageView.image = image }
+        }
         isAccessibilityElement = true
         accessibilityLabel = place.name
     }
@@ -115,10 +107,21 @@ final class DetailViewController: UIViewController {
         title = place.name
         navigationItem.largeTitleDisplayMode = .never
         view.backgroundColor = .systemBackground
-        let imageView = UIImageView(image: UIImage(named: place.image))
+        let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFit
         imageView.frame = view.bounds
         imageView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(imageView)
+        Task {
+            do {
+                imageView.image = try await SatelliteImages.shared.image(of: place, size: CGSize(width: 600, height: 600))
+            } catch {
+                var problem = UIContentUnavailableConfiguration.empty()
+                problem.image = UIImage(systemName: "wifi.slash")
+                problem.text = "The picture can't be loaded"
+                problem.secondaryText = error.localizedDescription
+                contentUnavailableConfiguration = problem
+            }
+        }
     }
 }

@@ -14,7 +14,7 @@ final class ViewController: UIViewController {
         cell.isAccessibilityElement = true
         // A cell calls this again whenever it is selected or highlighted.
         cell.configurationUpdateHandler = { cell, state in
-            var background = UIBackgroundConfiguration.listCell()
+            var background = UIBackgroundConfiguration.clear()
             background.backgroundColor = .secondarySystemBackground
             background.cornerRadius = 24
             background.strokeWidth = state.isSelected ? 4 : 0

@@ -22,18 +22,22 @@ final class ViewController: UITableViewController {
                 contentUnavailableConfiguration = nil
             } catch {
                 rates = []
-                var configuration = UIContentUnavailableConfiguration.empty()
-                configuration.image = UIImage(systemName: "wifi.slash")
-                configuration.text = "The rates can't be loaded"
-                configuration.secondaryText = error.localizedDescription
-                configuration.button = .filled()
-                configuration.button.title = "Try again"
-                configuration.buttonProperties.primaryAction = UIAction { [unowned self] _ in load() }
-                contentUnavailableConfiguration = configuration
+                showMessage(for: error)
             }
             refreshControl?.endRefreshing()
             tableView.reloadData()
         }
+    }
+
+    private func showMessage(for error: Error) {
+        var configuration = UIContentUnavailableConfiguration.empty()
+        configuration.image = UIImage(systemName: "wifi.slash")
+        configuration.text = "The rates can't be loaded"
+        configuration.secondaryText = error.localizedDescription
+        configuration.button = .filled()
+        configuration.button.title = "Try again"
+        configuration.buttonProperties.primaryAction = UIAction { [unowned self] _ in load() }
+        contentUnavailableConfiguration = configuration
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

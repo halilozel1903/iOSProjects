@@ -57,7 +57,7 @@ final class ViewController: UICollectionViewController {
         let colors: [UIColor] = [.systemRed, .systemOrange, .systemGreen, .systemTeal, .systemBlue, .systemPurple]
         let order = symbols
         let registration = UICollectionView.CellRegistration<UICollectionViewCell, String> { cell, _, symbol in
-            var background = UIBackgroundConfiguration.listCell()
+            var background = UIBackgroundConfiguration.clear()
             background.cornerRadius = 16
             background.backgroundColor = colors[(order.firstIndex(of: symbol) ?? 0) / 4]
             background.image = UIImage(

@@ -13,13 +13,13 @@ final class ViewController: UIViewController {
         return label
     }()
 
-    private lazy var alertButton = UIButton(
+    private lazy var alertButton: UIButton = UIButton(
         configuration: .filled(), primaryAction: UIAction(title: "Show alert") { [unowned self] _ in
             show(.alert, from: alertButton)
         }
     )
 
-    private lazy var sheetButton = UIButton(
+    private lazy var sheetButton: UIButton = UIButton(
         configuration: .filled(), primaryAction: UIAction(title: "Show action sheet") { [unowned self] _ in
             show(.actionSheet, from: sheetButton)
         }

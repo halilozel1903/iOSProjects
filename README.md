@@ -71,7 +71,7 @@ No API keys and no CocoaPods. `SwiftPackageApp` is the only app with a dependenc
 | | App | What it shows |
 |---|---|---|
 | <img src="docs/screenshots/CollectionViewApp.png" alt="Symbol grid" width="110"> | [Symbol grid](CollectionViewApp) | Compositional layout and a diffable data source |
-| <img src="docs/screenshots/CollectionViewApplication.png" alt="Places of Istanbul" width="110"> | [Places of Istanbul](CollectionViewApplication) | Flow layout, custom cell and a detail screen |
+| <img src="docs/screenshots/CollectionViewApplication.png" alt="Places of Istanbul" width="110"> | [Places of Istanbul](CollectionViewApplication) | Flow layout, a cell that loads satellite pictures, details |
 | <img src="docs/screenshots/CollectionViewExample.png" alt="Horizontal collection" width="110"> | [Horizontal collection](CollectionViewExample) | Selection with `configurationUpdateHandler` |
 | <img src="docs/screenshots/TableApp.png" alt="Contacts" width="110"> | [Contacts](TableApp) | A table with a cell class of its own |
 | <img src="docs/screenshots/TableViewApp.png" alt="Picture cards" width="110"> | [Picture cards](TableViewApp) | Large cells with a gradient under the caption |
@@ -131,6 +131,7 @@ Speech recognition and Face ID need a real device. For these apps the test only 
 
 ## Credits
 
+- The photos in `WebImageApp` and `IntelligentImage` come from [Lorem Picsum](https://picsum.photos).
 - The fruits, faces and icons were part of the first version of these examples.
 - `IntelligentImage` uses the GoogLeNetPlaces model from Apple's collection of Core ML models, trained by MIT on the Places205 dataset.
 
