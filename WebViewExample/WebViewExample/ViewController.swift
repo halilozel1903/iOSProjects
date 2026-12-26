@@ -76,7 +76,10 @@ extension ViewController: UITextFieldDelegate {
 
 extension ViewController: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
-        addressField.text = webView.url?.absoluteString
+        // A page that arrives late must not replace the address someone is typing.
+        if !addressField.isEditing {
+            addressField.text = webView.url?.absoluteString
+        }
         updateButtons()
     }
 
