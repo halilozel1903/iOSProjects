@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML in the app</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: -apple-system-body; margin: 24px; }
+    h1 { font: -apple-system-title1; color: #0a84ff; }
+    li { margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1>This page is a file in the app</h1>
+  <p>It works without a connection. The Count button in the bar calls a JavaScript function of the page.</p>
+  <ul>
+    <li>HTML for the content</li>
+    <li>CSS for the look, with dark mode</li>
+    <li>JavaScript for the logic</li>
+  </ul>
+  <script>
+    function countItems() {
+      return document.querySelectorAll("li").length;
+    }
+  </script>
+</body>
+</html>

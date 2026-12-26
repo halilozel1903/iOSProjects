@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  launch:
+    name: Build and test all apps
+    permissions:
+      contents: write # PREVIEW
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash .github/scripts/test.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/
+
+      # PREVIEW-START
+      - name: Push the screenshots to a preview branch
+        if: always()
+        run: |
+          git checkout -q --orphan ci-screenshots
+          git rm -rfq --cached .
+          git add -f screenshots
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots"
+          git push -qf origin ci-screenshots
+      # PREVIEW-END

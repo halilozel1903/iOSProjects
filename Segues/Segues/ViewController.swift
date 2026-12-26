@@ -1,44 +1,26 @@
-//
-//  ViewController.swift
-//  Segues
-//
-//  Created by Halil Özel on 20.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
 import UIKit
 
-class ViewController: UIViewController {
-    
-    var username = "" // string türünde bir değişken tanımı
-    
-    @IBOutlet weak var myLabel: UILabel!
-    
-    @IBOutlet weak var nameText: UITextField!
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        
+/// Passes a name to the next screen with a segue from the storyboard.
+final class ViewController: UIViewController {
+
+    @IBOutlet private var nameField: UITextField!
+    @IBOutlet private var messageLabel: UILabel!
+
+    /// Stops the segue when there is nothing to pass on.
+    override func shouldPerformSegue(withIdentifier identifier: String, sender: Any?) -> Bool {
+        let hasName = !(nameField.text ?? "").isEmpty
+        messageLabel.text = hasName ? "" : "Enter your name first"
+        return hasName
     }
-    
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) { // segue başlamadan önce çalışacak fonksiyon
-        
-        if segue.identifier == "fromFirstToSecond"{
-            
-            // değişken gibi işleme tabi tutmak için yapıldı.
-            
-            let destinationVC = segue.destination as! SecondViewController // artık bu yapıya ait tüm özelliklere erişim mevcut hale geldi.
-            
-            destinationVC.name = username // ikinci ekrandaki name değişkeni ile birinci ekrandaki username değeri eşleştirildi.
-            
-        }
+
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        guard let destination = segue.destination as? SecondViewController else { return }
+        destination.name = nameField.text ?? ""
     }
-    
-    @IBAction func saveClicked(_ sender: Any) {
-        
-        username = nameText.text! // alınan değer text içeriğindeki değere eşit olacak
-        
-        performSegue(withIdentifier: "fromFirstToSecond", sender: nil) // segue çalışması için gerekli metod
+
+    /// The button of the second screen comes back here. The exit icon in the storyboard connects them.
+    @IBAction private func backToFirstScreen(_ segue: UIStoryboardSegue) {
+        guard let source = segue.source as? SecondViewController else { return }
+        messageLabel.text = "Welcome back, \(source.name)"
     }
 }
-

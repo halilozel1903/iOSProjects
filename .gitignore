@@ -1,0 +1,9 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+.build/
+DerivedData/
+/build/
+/screenshots/
+/.github/ui-tests/UITests.xcodeproj/
+Package.resolved

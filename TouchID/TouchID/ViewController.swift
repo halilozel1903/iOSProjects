@@ -1,48 +1,71 @@
-//
-//  ViewController.swift
-//  TouchID
-//
-//  Refactored by Halil Özel on 15.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
-import UIKit
 import LocalAuthentication
+import UIKit
 
-/*
- 
- Bir LAContext nesnesi bir kimlik doğrulama bağlamını temsil eder.
- LAContext sınıfı, kimlik doğrulama ilkelerini ve erişim denetimlerini değerlendirmek,
- kimlik bilgilerini yönetmek ve kimlik doğrulama bağlamlarını geçersiz kılmak için programlı bir arabirim sağlar.
- Kimlik doğrulama ilkeleri, kimlik doğrulama ilkelerini değerlendirmek için kullanılır
- ve uygulamaların kullanıcının biyometrik yöntemleri kullanarak kendilerini doğrulamasını isteme izni verir.
- 
- */
+/// Says which kind of biometrics the phone has, and asks for it.
+final class ViewController: UIViewController {
 
-class ViewController: UIViewController {
-    
-    
-    @IBOutlet weak var statusText: UILabel!
-    
+    private let kindLabel: UILabel = {
+        let label = UILabel()
+        label.font = .preferredFont(forTextStyle: .title2)
+        label.adjustsFontForContentSizeCategory = true
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        return label
+    }()
+
+    private let statusLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Not checked yet"
+        label.font = .preferredFont(forTextStyle: .title3)
+        label.adjustsFontForContentSizeCategory = true
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        return label
+    }()
+
+    private lazy var checkButton = UIButton(
+        configuration: .filled(), primaryAction: UIAction(title: "Check") { [unowned self] _ in check() }
+    )
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        let authContext = LAContext()
-        var error : NSError?
-        
-        if authContext.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error){
-            
-            authContext.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: "Gerçekten siz misiniz?") { (success, error) in
-                
-                if success == true{ // işlem doğruysa
-                    
-                    self.statusText.text = "Success" // mesaj yaz
-                    
-                }else{ // işlem yanlışsa
-                    self.statusText.text = "No" // mesaj yaz
-                } 
+        title = "Face ID and Touch ID"
+        view.backgroundColor = .systemBackground
+        let stack = UIStackView(arrangedSubviews: [kindLabel, statusLabel, checkButton])
+        stack.axis = .vertical
+        stack.spacing = 20
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+        ])
+        // The context knows the kind only after it was asked if it can be used.
+        let context = LAContext()
+        _ = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
+        kindLabel.text = switch context.biometryType {
+        case .faceID: "This phone has Face ID"
+        case .touchID: "This phone has Touch ID"
+        case .opticID: "This device has Optic ID"
+        default: "This device has no biometrics"
+        }
+    }
+
+    private func check() {
+        // A context remembers the answer, so every check needs a new one.
+        let context = LAContext()
+        checkButton.isEnabled = false
+        Task {
+            do {
+                try await context.evaluatePolicy(
+                    .deviceOwnerAuthenticationWithBiometrics, localizedReason: "This only shows how it works."
+                )
+                statusLabel.text = "It's you"
+            } catch {
+                statusLabel.text = error.localizedDescription
             }
+            checkButton.isEnabled = true
         }
     }
 }
-

@@ -1,76 +1,92 @@
-//
-//  ViewController.swift
-//  WebViewExample
-//
-//  Refactored by Halil Özel on 14.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
 import UIKit
 import WebKit
 
-class ViewController: UIViewController,UITextFieldDelegate,WKNavigationDelegate {
-    
-    @IBOutlet weak var backButton: UIButton! // geri button
-    @IBOutlet weak var forwardButton: UIButton! // ileri button
-    @IBOutlet weak var webView: WKWebView! // web gösterimi
-    @IBOutlet weak var textField: UITextField! // text değeri - url
-    
-    
+/// A small browser with an address field, back and forward.
+final class ViewController: UIViewController {
+
+    private let webView = WKWebView()
+
+    private let addressField: UITextField = {
+        let field = UITextField()
+        field.borderStyle = .roundedRect
+        field.placeholder = "Address"
+        field.keyboardType = .URL
+        field.textContentType = .URL
+        field.autocapitalizationType = .none
+        field.autocorrectionType = .no
+        field.returnKeyType = .go
+        field.clearButtonMode = .whileEditing
+        return field
+    }()
+
+    private lazy var backItem = UIBarButtonItem(
+        title: "Back", image: UIImage(systemName: "chevron.backward"), target: webView, action: #selector(WKWebView.goBack)
+    )
+
+    private lazy var forwardItem = UIBarButtonItem(
+        title: "Forward", image: UIImage(systemName: "chevron.forward"), target: webView, action: #selector(WKWebView.goForward)
+    )
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        textField.delegate = self // bu sınıfa ait olduğunu gösterdik.
-        webView.navigationDelegate = self // bu sınıfa ait olduğunu gösterdik.
+        view.backgroundColor = .systemBackground
+        addressField.delegate = self
+        webView.navigationDelegate = self
+        let stack = UIStackView(arrangedSubviews: [addressField, webView])
+        stack.axis = .vertical
+        stack.spacing = 8
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            stack.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+        ])
+        title = "Browser"
+        toolbarItems = [backItem, .flexibleSpace(), forwardItem]
+        navigationController?.isToolbarHidden = false
+        updateButtons()
+        open("www.apple.com")
     }
-    
-    
-    override func viewDidAppear(_ animated: Bool) {
-        
-        super.viewDidAppear(animated)
-        
-        let urlString : String = "https://www.apple.com" // url değeri
-        let url : URL = URL(string: urlString)! // unwrapping işlemi
-        let urlRequest : URLRequest = URLRequest(url: url) // request işlemi
-        webView.load(urlRequest) // load işlemi
-        
-        textField.text = urlString // text değerine ekleme
-    }
-    
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        
-        let urlString : String = textField.text! // text değerini alır.
-        let url : URL = URL(string: urlString)! // url değerine eşitlenir.
-        let urlRequest : URLRequest = URLRequest(url: url) // istek tanımlanır.
-        webView.load(urlRequest) // istek yüklenir.
-        
-        textField.resignFirstResponder() // bulunan durumdan diğerine geçiş sağlanır.
-        
-        return true
-    }
-    
-    
-    @IBAction func backButton(_ sender: Any) {
-        
-        if webView.canGoBack{ //  geriye gidebiliyorsa
-            webView.goBack() // web kısmında geriye git.
+
+    /// People leave out the scheme, so `https` is added when it is missing.
+    private func open(_ address: String) {
+        let address = address.trimmingCharacters(in: .whitespaces)
+        guard let url = URL(string: address.contains("://") ? address : "https://\(address)"), url.host() != nil else {
+            title = "This is not an address"
+            return
         }
+        webView.load(URLRequest(url: url))
     }
-    
-    @IBAction func forwardButton(_ sender: Any) {
-        
-        if webView.canGoForward{ //  ileriye gittiyse
-            webView.goForward() // ileriye git
-        }
-    }
-    
-    
-    // navigation kısmındaki button işlemleri
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        
-        backButton.isEnabled = webView.canGoBack // geriButton enabled ise geri kısmını işle
-        forwardButton.isEnabled = webView.canGoForward // ileriButton aktifse onu işle
-        
-        textField.text = webView.url?.absoluteString
+
+    private func updateButtons() {
+        backItem.isEnabled = webView.canGoBack
+        forwardItem.isEnabled = webView.canGoForward
     }
 }
 
+extension ViewController: UITextFieldDelegate {
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        open(textField.text ?? "")
+        return true
+    }
+}
+
+extension ViewController: WKNavigationDelegate {
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        addressField.text = webView.url?.absoluteString
+        updateButtons()
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        title = webView.title
+        updateButtons()
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
+        guard (error as? URLError)?.code != .cancelled else { return }
+        title = error.localizedDescription
+    }
+}

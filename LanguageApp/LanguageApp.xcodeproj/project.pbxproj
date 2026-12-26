@@ -3,382 +3,190 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		83ABEA2766205E43C14B396E /* Pods_LanguageApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9CC7F9E431F254F15CFFF758 /* Pods_LanguageApp.framework */; };
-		9F12DA02213E9F4C00AC10BD /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F12DA01213E9F4C00AC10BD /* AppDelegate.swift */; };
-		9F12DA04213E9F4C00AC10BD /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F12DA03213E9F4C00AC10BD /* ViewController.swift */; };
-		9F12DA07213E9F4C00AC10BD /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F12DA05213E9F4C00AC10BD /* Main.storyboard */; };
-		9F12DA09213E9F4E00AC10BD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F12DA08213E9F4E00AC10BD /* Assets.xcassets */; };
-		9F12DA0C213E9F4E00AC10BD /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F12DA0A213E9F4E00AC10BD /* LaunchScreen.storyboard */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
-		41401560962AF409C768A400 /* Pods-LanguageApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LanguageApp.release.xcconfig"; path = "Target Support Files/Pods-LanguageApp/Pods-LanguageApp.release.xcconfig"; sourceTree = "<group>"; };
-		5966E34448C495622A97CD7C /* Pods-LanguageApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LanguageApp.debug.xcconfig"; path = "Target Support Files/Pods-LanguageApp/Pods-LanguageApp.debug.xcconfig"; sourceTree = "<group>"; };
-		9CC7F9E431F254F15CFFF758 /* Pods_LanguageApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LanguageApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		9F12D9FE213E9F4C00AC10BD /* LanguageApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LanguageApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		9F12DA01213E9F4C00AC10BD /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		9F12DA03213E9F4C00AC10BD /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		9F12DA06213E9F4C00AC10BD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		9F12DA08213E9F4E00AC10BD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		9F12DA0B213E9F4E00AC10BD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		9F12DA0D213E9F4E00AC10BD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		33493FC020BC6E1907E83F0E /* LanguageApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LanguageApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		7A67F88F4BB77368D7DBCEB7 /* LanguageApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LanguageApp;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
-		9F12D9FB213E9F4C00AC10BD /* Frameworks */ = {
+		3D65B1B07A91E4C32C2359D7 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				83ABEA2766205E43C14B396E /* Pods_LanguageApp.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		6D43A8A4D6D3358559613337 /* Pods */ = {
+		91ADBA461F4DB98A9FC6E1FA = {
 			isa = PBXGroup;
 			children = (
-				5966E34448C495622A97CD7C /* Pods-LanguageApp.debug.xcconfig */,
-				41401560962AF409C768A400 /* Pods-LanguageApp.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
-			sourceTree = "<group>";
-		};
-		9F12D9F5213E9F4C00AC10BD = {
-			isa = PBXGroup;
-			children = (
-				9F12DA00213E9F4C00AC10BD /* LanguageApp */,
-				9F12D9FF213E9F4C00AC10BD /* Products */,
-				6D43A8A4D6D3358559613337 /* Pods */,
-				ACB4A43974CEBD442CCAE4DB /* Frameworks */,
+				7A67F88F4BB77368D7DBCEB7 /* LanguageApp */,
+				2ED2EFC668536D591FC9FC41 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		9F12D9FF213E9F4C00AC10BD /* Products */ = {
+		2ED2EFC668536D591FC9FC41 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				9F12D9FE213E9F4C00AC10BD /* LanguageApp.app */,
+				33493FC020BC6E1907E83F0E /* LanguageApp.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		9F12DA00213E9F4C00AC10BD /* LanguageApp */ = {
-			isa = PBXGroup;
-			children = (
-				9F12DA01213E9F4C00AC10BD /* AppDelegate.swift */,
-				9F12DA03213E9F4C00AC10BD /* ViewController.swift */,
-				9F12DA05213E9F4C00AC10BD /* Main.storyboard */,
-				9F12DA08213E9F4E00AC10BD /* Assets.xcassets */,
-				9F12DA0A213E9F4E00AC10BD /* LaunchScreen.storyboard */,
-				9F12DA0D213E9F4E00AC10BD /* Info.plist */,
-			);
-			path = LanguageApp;
-			sourceTree = "<group>";
-		};
-		ACB4A43974CEBD442CCAE4DB /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				9CC7F9E431F254F15CFFF758 /* Pods_LanguageApp.framework */,
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		9F12D9FD213E9F4C00AC10BD /* LanguageApp */ = {
+		A5C65CBBA6E3C95B7157C022 /* LanguageApp */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9F12DA10213E9F4E00AC10BD /* Build configuration list for PBXNativeTarget "LanguageApp" */;
+			buildConfigurationList = 8F2938E209BCB38AEB3CFA76 /* Build configuration list for PBXNativeTarget "LanguageApp" */;
 			buildPhases = (
-				842B56F10FE73CD32F5FC968 /* [CP] Check Pods Manifest.lock */,
-				9F12D9FA213E9F4C00AC10BD /* Sources */,
-				9F12D9FB213E9F4C00AC10BD /* Frameworks */,
-				9F12D9FC213E9F4C00AC10BD /* Resources */,
-				562E54596AB5122C9FBDC8A5 /* [CP] Embed Pods Frameworks */,
+				711D116D80AE6A32B3F06CBC /* Sources */,
+				3D65B1B07A91E4C32C2359D7 /* Frameworks */,
+				631520FB77C1474E8AA3E935 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				7A67F88F4BB77368D7DBCEB7 /* LanguageApp */,
+			);
 			name = LanguageApp;
+			packageProductDependencies = (
+			);
 			productName = LanguageApp;
-			productReference = 9F12D9FE213E9F4C00AC10BD /* LanguageApp.app */;
+			productReference = 33493FC020BC6E1907E83F0E /* LanguageApp.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		9F12D9F6213E9F4C00AC10BD /* Project object */ = {
+		D89014E0A0345496E195B997 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 0940;
-				LastUpgradeCheck = 1500;
-				ORGANIZATIONNAME = "Halil Özel";
-				TargetAttributes = {
-					9F12D9FD213E9F4C00AC10BD = {
-						CreatedOnToolsVersion = 9.4.1;
-					};
-				};
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
 			};
-			buildConfigurationList = 9F12D9F9213E9F4C00AC10BD /* Build configuration list for PBXProject "LanguageApp" */;
-			compatibilityVersion = "Xcode 9.3";
+			buildConfigurationList = BB238CA3CFEBCC581F95D315 /* Build configuration list for PBXProject "LanguageApp" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
+				tr,
 			);
-			mainGroup = 9F12D9F5213E9F4C00AC10BD;
-			productRefGroup = 9F12D9FF213E9F4C00AC10BD /* Products */;
+			mainGroup = 91ADBA461F4DB98A9FC6E1FA;
+			packageReferences = (
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2ED2EFC668536D591FC9FC41 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				9F12D9FD213E9F4C00AC10BD /* LanguageApp */,
+				A5C65CBBA6E3C95B7157C022 /* LanguageApp */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		9F12D9FC213E9F4C00AC10BD /* Resources */ = {
+		631520FB77C1474E8AA3E935 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9F12DA0C213E9F4E00AC10BD /* LaunchScreen.storyboard in Resources */,
-				9F12DA09213E9F4E00AC10BD /* Assets.xcassets in Resources */,
-				9F12DA07213E9F4C00AC10BD /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		562E54596AB5122C9FBDC8A5 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-LanguageApp/Pods-LanguageApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-LanguageApp/Pods-LanguageApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-LanguageApp/Pods-LanguageApp-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		842B56F10FE73CD32F5FC968 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-LanguageApp-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
-		9F12D9FA213E9F4C00AC10BD /* Sources */ = {
+		711D116D80AE6A32B3F06CBC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9F12DA04213E9F4C00AC10BD /* ViewController.swift in Sources */,
-				9F12DA02213E9F4C00AC10BD /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		9F12DA05213E9F4C00AC10BD /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				9F12DA06213E9F4C00AC10BD /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
-		9F12DA0A213E9F4E00AC10BD /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				9F12DA0B213E9F4E00AC10BD /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
-
 /* Begin XCBuildConfiguration section */
-		9F12DA0E213E9F4E00AC10BD /* Debug */ = {
+		D2039014FAFC2C8806F84D11 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				MTL_ENABLE_DEBUG_INFO = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
-		9F12DA0F213E9F4E00AC10BD /* Release */ = {
+		192937576415EAE831B64AB0 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		9F12DA11213E9F4E00AC10BD /* Debug */ = {
+		C012021510326AA088B50F18 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5966E34448C495622A97CD7C /* Pods-LanguageApp.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 8Q29ZWM92L;
-				INFOPLIST_FILE = LanguageApp/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.LanguageApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		9F12DA12213E9F4E00AC10BD /* Release */ = {
+		340000DAFAD0426D0C5FAAB8 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 41401560962AF409C768A400 /* Pods-LanguageApp.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 8Q29ZWM92L;
-				INFOPLIST_FILE = LanguageApp/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.LanguageApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -386,25 +194,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		9F12D9F9213E9F4C00AC10BD /* Build configuration list for PBXProject "LanguageApp" */ = {
+		BB238CA3CFEBCC581F95D315 /* Build configuration list for PBXProject "LanguageApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9F12DA0E213E9F4E00AC10BD /* Debug */,
-				9F12DA0F213E9F4E00AC10BD /* Release */,
+				D2039014FAFC2C8806F84D11 /* Debug */,
+				192937576415EAE831B64AB0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9F12DA10213E9F4E00AC10BD /* Build configuration list for PBXNativeTarget "LanguageApp" */ = {
+		8F2938E209BCB38AEB3CFA76 /* Build configuration list for PBXNativeTarget "LanguageApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9F12DA11213E9F4E00AC10BD /* Debug */,
-				9F12DA12213E9F4E00AC10BD /* Release */,
+				C012021510326AA088B50F18 /* Debug */,
+				340000DAFAD0426D0C5FAAB8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 9F12D9F6213E9F4C00AC10BD /* Project object */;
+	rootObject = D89014E0A0345496E195B997 /* Project object */;
 }

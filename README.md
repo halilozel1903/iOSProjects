@@ -1,173 +1,145 @@
-# iOS Projects 💻
+# iOS Projects
 
+[![CI](https://github.com/halilozel1903/iOSProjects/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/iOSProjects/actions/workflows/ci.yml)
+![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
+![iOS 17+](https://img.shields.io/badge/iOS-17%2B-000000?logo=apple&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)
-![iOS](https://img.shields.io/badge/iOS-13%2B-blue?logo=apple)
-![UIKit](https://img.shields.io/badge/UI-UIKit-lightgrey)
 
-![Screenshot](Screenshots/iOSApp.jpg)
+65 small UIKit apps, one topic each. Every folder is an Xcode project of its own that you can open, run and read in a few minutes. The code is short, has comments where something is not obvious, and builds in the Swift 6 language mode without warnings about data races.
 
-A collection of 60+ small, self-contained UIKit projects written in Swift. Each folder is one Xcode project that focuses on a single topic, from views and navigation to Core Data, networking, maps, gestures, speech and Touch ID, so you can open one example, run it and read the code in a few minutes.
+<p>
+  <img src="docs/screenshots/Calculator.png" alt="Calculator" width="160">
+  <img src="docs/screenshots/CollectionViewApplication.png" alt="Places of Istanbul" width="160">
+  <img src="docs/screenshots/MapView.png" alt="Saved places" width="160">
+  <img src="docs/screenshots/IntelligentImage.png" alt="Image recognition" width="160">
+  <img src="docs/screenshots/ToDoList.png" alt="To-do list" width="160">
+</p>
 
-## What's inside 🎁
+## Run an app
 
-- **UI basics:** labels, images, colors, alerts, pickers, toolbars, launch screens
-- **Navigation:** segues, navigation and tab bars, multiple view controllers, menus
-- **Lists:** table views, search, collection views
-- **Data:** UserDefaults, Core Data, delegates, NotificationCenter, JSON APIs
-- **Platform features:** MapKit, Touch ID, speech recognition, SiriKit, quick actions, custom keyboards
-- **Architecture:** MVC and MVVM examples
+1. Clone the repository: `git clone https://github.com/halilozel1903/iOSProjects.git`
+2. Open the project in a folder, for example `Calculator/Calculator.xcodeproj`, with Xcode 26 or newer.
+3. Pick a simulator with iOS 17 or newer and press Run.
 
-## Requirements 📋
+No API keys and no CocoaPods. `SwiftPackageApp` is the only app with a dependency, and Xcode downloads it by itself. To run on a device, choose your team under Signing & Capabilities.
 
-- A Mac with Xcode (the projects use the Swift 5 language setting)
-- iOS 13.0 or newer, on the simulator or a device
+## Apps
 
-## How to run ▶️
+[Basics](#basics) · [Layout and navigation](#layout-and-navigation) · [Tables and collections](#tables-and-collections) · [Data and web](#data-and-web) · [Device and system](#device-and-system)
 
-1. Clone the repository and open the folder of the app you want to try.
-2. Open its `.xcodeproj` file in Xcode and press **Run**.
-3. `CocoaPodsApp`, `JsonApiApp` and `LanguageApp` use CocoaPods (the `Pods` folder is included), so open their `.xcworkspace` file instead.
+### Basics
 
-## Apps 📱 💻 📺 ⌚️
+| | App | What it shows |
+|---|---|---|
+| <img src="docs/screenshots/AlertProject.png" alt="Alerts" width="110"> | [Alerts](AlertProject) | `UIAlertController` with a form check and a choice |
+| <img src="docs/screenshots/AlertViewApp.png" alt="Alert styles" width="110"> | [Alert styles](AlertViewApp) | Alert, action sheet and the three button styles |
+| <img src="docs/screenshots/Animations.png" alt="Animations" width="110"> | [Animations](Animations) | Frame animation, `UIView.animate`, transforms, spring |
+| <img src="docs/screenshots/BombTimer.png" alt="Bomb timer" width="110"> | [Bomb timer](BombTimer) | `Timer` with pause, change and reset |
+| <img src="docs/screenshots/Calculator.png" alt="Calculator" width="110"> | [Calculator](Calculator) | Logic in a struct, exact math with `Decimal` |
+| <img src="docs/screenshots/Colors.png" alt="Colors" width="110"> | [Colors](Colors) | `UIButton.Configuration` and a color animation |
+| <img src="docs/screenshots/DatePickerViewApp.png" alt="Date picker" width="110"> | [Date picker](DatePickerViewApp) | `UIDatePicker` as the input view of a field |
+| <img src="docs/screenshots/FindMyAge.png" alt="Find my age" width="110"> | [Find my age](FindMyAge) | Input check and `Calendar` |
+| <img src="docs/screenshots/FindPrimeNumber.png" alt="Prime numbers" width="110"> | [Prime numbers](FindPrimeNumber) | Number input and a small algorithm |
+| <img src="docs/screenshots/Images.png" alt="Images" width="110"> | [Images](Images) | Pictures from the app bundle |
+| <img src="docs/screenshots/LaunchScreen.png" alt="Launch screen" width="110"> | [Launch screen](LaunchScreen) | Launch storyboard with a picture |
+| <img src="docs/screenshots/PickerViewApp.png" alt="Picker" width="110"> | [Picker](PickerViewApp) | Two columns that depend on each other |
+| <img src="docs/screenshots/StopwatchApp.png" alt="Stopwatch" width="110"> | [Stopwatch](StopwatchApp) | `ContinuousClock`, `CADisplayLink` and laps |
+| <img src="docs/screenshots/TimesTableApp.png" alt="Times table" width="110"> | [Times table](TimesTableApp) | A slider that drives a table |
+| <img src="docs/screenshots/Toolbar.png" alt="Toolbar" width="110"> | [Toolbar](Toolbar) | Bar button items and a task that can be cancelled |
 
-- [Images](Images)
-- [Segues](Segues)
-- [Gesture Recognizer](GestureRecogziner)
-- [Colors](Colors)
-- [Launch Screen](LaunchScreen)
-- [Alert](AlertProject)
-- [Table View](TableViewExample)
-- [Core Data](CoreDataExample)
-- [MapView](MapView)
-- [TouchID](TouchID)
-- [Tab Bars](TabExample)
-- [IntelligentImage](IntelligentImage)
-- [Navigation Bar](NavigationBar)
-- [Toolbar](Toolbar)
-- [Kronometre](KronometreApp)
-- [Klavyeyi Kontrol Etme](KlavyeyiKontrolEtme)
-- [ViewController](ViewControllerApp)
-- [Table View Example](TableApp)
-- [Table View Search](TableViewSearch)
-- [Collection View](CollectionViewApp)
-- [UIViewControllerLifecycle](UIViewControllerLifecycle)
-- [TabBarApp](TabBarApp)
-- [SwitchScreens](SwitchScreens)
-- [Delegate](DelegateDataSaved)
-- [NotificationCenter](NotificationCenter)
-- [FindMyAge](FindMyAge)
-- [Calculator](Calculator)
-- [Animations](Animations)
-- [Swipe And Shake App](SwipeAndShakeApp)
-- [Swipe Gesture Recognizer](SwipeGestureRecognizer)
-- [Alert View](AlertViewApp)
-- [Picker View](PickerViewApp)
-- [Date Picker](DatePickerViewApp)
-- [Web View](WebViewApp)
-- [MVC App](MVCApp)
-- [MVVM App](MVVMApp)
-- [Cocoa Pods App](CocoaPodsApp)
-- [Audio Speech Recognition](AudioSpeechRecognition)
-- [Speech Recognition](SpeechRecognition)
-- [Speech App](SpeechApp)
-- [SiriKit](MessageApp)
-- [Quick Action](QuickActionApp)
-- [Custom Keyboard](CustomKeyboardApp)
-- [Prime Number App](FindPrimeNumber)
-- [Navigation Menu App](NavigationMenuApp)
-- [Bomb Timer App](BombTimer)
-- [Language App](LanguageApp)
-- [Times Table App](TimesTableApp)
-- [UserDefaults App](UserDefaultsApp)
-- [Multiple View Controllers](MultipleViewControllers)
-- [Controlling The Keyboard](ControllingTheKeyboard)
-- [Auto Layout Programmatic](AutoLayoutProgrammatic)
-- [CollectionViewApplication](CollectionViewApplication)
-- [Auto Layout Example](AutoLayoutExample)
-- [Collection View Example](CollectionViewExample)
-- [Map App](MapApp)
-- [Table View App](TableViewApp)
-- [Touch ID App](TouchIDApp)
-- [Web Content App](WebContentApp)
-- [Web Image App](WebImageApp)
+### Layout and navigation
 
+| | App | What it shows |
+|---|---|---|
+| <img src="docs/screenshots/AutoLayout.png" alt="Auto Layout" width="110"> | [Auto Layout](AutoLayout) | Layout anchors and a layout guide |
+| <img src="docs/screenshots/AutoLayoutExample.png" alt="Adaptive layout" width="110"> | [Adaptive layout](AutoLayoutExample) | A stack view that turns with the phone |
+| <img src="docs/screenshots/AutoLayoutProgrammatic.png" alt="Constraints in code" width="110"> | [Constraints in code](AutoLayoutProgrammatic) | Animates a constraint |
+| <img src="docs/screenshots/MultipleViewControllers.png" alt="Modal screens" width="110"> | [Modal screens](MultipleViewControllers) | Full screen presentation with a flip |
+| <img src="docs/screenshots/NavigationBar.png" alt="Navigation bar" width="110"> | [Navigation bar](NavigationBar) | `UINavigationBarAppearance` and a bar button |
+| <img src="docs/screenshots/NavigationMenuApp.png" alt="Side menu" width="110"> | [Side menu](NavigationMenuApp) | A menu that slides over the content |
+| <img src="docs/screenshots/Segues.png" alt="Segues" width="110"> | [Segues](Segues) | Storyboard segues, `prepare(for:)` and unwind |
+| <img src="docs/screenshots/SwitchScreens.png" alt="Sheets" width="110"> | [Sheets](SwitchScreens) | Sheets with half and full height |
+| <img src="docs/screenshots/TabBarApp.png" alt="Tab bar" width="110"> | [Tab bar](TabBarApp) | Five tabs and a badge |
+| <img src="docs/screenshots/TabExample.png" alt="Tab controllers" width="110"> | [Tab controllers](TabExample) | A table and a profile in tabs |
+| <img src="docs/screenshots/UIViewControllerLifecycle.png" alt="Lifecycle" width="110"> | [Lifecycle](UIViewControllerLifecycle) | Logs every call from `viewDidLoad` to `viewDidDisappear` |
+| <img src="docs/screenshots/ViewControllerApp.png" alt="Navigation stack" width="110"> | [Navigation stack](ViewControllerApp) | Push, pop and back to the root |
+| <img src="docs/screenshots/DelegateDataSaved.png" alt="Delegate" width="110"> | [Delegate](DelegateDataSaved) | Passes a choice back with a delegate |
+| <img src="docs/screenshots/NotificationCenter.png" alt="Notification center" width="110"> | [Notification center](NotificationCenter) | Passes a choice with a notification |
 
-## Application Contents 🖼
+### Tables and collections
 
-- [CollectionViewApplication](CollectionViewApplication) : It is an application related to the use of Collection View. In the application, there are pictures of the famous places of Istanbul. When the pictures are clicked, the larger version of the picture and the name of that place appear in the detail section. The application was tried on iPhone XS Max, iPhone XR and iPhone 8 devices.
+| | App | What it shows |
+|---|---|---|
+| <img src="docs/screenshots/CollectionViewApp.png" alt="Symbol grid" width="110"> | [Symbol grid](CollectionViewApp) | Compositional layout and a diffable data source |
+| <img src="docs/screenshots/CollectionViewApplication.png" alt="Places of Istanbul" width="110"> | [Places of Istanbul](CollectionViewApplication) | Flow layout, custom cell and a detail screen |
+| <img src="docs/screenshots/CollectionViewExample.png" alt="Horizontal collection" width="110"> | [Horizontal collection](CollectionViewExample) | Selection with `configurationUpdateHandler` |
+| <img src="docs/screenshots/TableApp.png" alt="Contacts" width="110"> | [Contacts](TableApp) | A table with a cell class of its own |
+| <img src="docs/screenshots/TableViewApp.png" alt="Picture cards" width="110"> | [Picture cards](TableViewApp) | Large cells with a gradient under the caption |
+| <img src="docs/screenshots/TableViewExample.png" alt="List and detail" width="110"> | [List and detail](TableViewExample) | Opens a detail screen from a row |
+| <img src="docs/screenshots/TableViewSearch.png" alt="Search" width="110"> | [Search](TableViewSearch) | `UISearchController` that ignores accents |
+| <img src="docs/screenshots/ToDoList.png" alt="To-do list" width="110"> | [To-do list](ToDoList) | Add, check off, move and delete, saved as JSON |
 
-<img src="Screenshots/rsm1.png" /> <br>
+### Data and web
 
-<img src="Screenshots/rsm2.png" width="250" /> <img src="Screenshots/rsm3.png" width="250" /> <img src="Screenshots/rsm4.png" width="250" /> <br>
-<img src="Screenshots/rsm5.png" width="300" /> <img src="Screenshots/rsm6.png" width="300" /> <br>
+| | App | What it shows |
+|---|---|---|
+| <img src="docs/screenshots/CoreDataExample.png" alt="Core Data" width="110"> | [Core Data](CoreDataExample) | Cities with a photo from `PHPickerViewController` |
+| <img src="docs/screenshots/UserDefaultsApp.png" alt="User defaults" width="110"> | [User defaults](UserDefaultsApp) | Saves, reads and deletes a value |
+| <img src="docs/screenshots/MVCApp.png" alt="MVC" width="110"> | [MVC](MVCApp) | Model, view and controller in three files |
+| <img src="docs/screenshots/MVVMApp.png" alt="MVVM" width="110"> | [MVVM](MVVMApp) | A view model that has no UIKit code |
+| <img src="docs/screenshots/JsonApiApp.png" alt="JSON API" width="110"> | [JSON API](JsonApiApp) | Live rates of the ECB from [Frankfurter](https://frankfurter.dev) with `Codable` |
+| <img src="docs/screenshots/DownloadingWebContent.png" alt="Download" width="110"> | [Download](DownloadingWebContent) | `URLSession` with async/await |
+| <img src="docs/screenshots/WebImageApp.png" alt="Image from the web" width="110"> | [Image from the web](WebImageApp) | Downloads an image and keeps it on the disk |
+| <img src="docs/screenshots/WebContentApp.png" alt="HTML in the app" width="110"> | [HTML in the app](WebContentApp) | A bundled page and a JavaScript call |
+| <img src="docs/screenshots/WebViewApp.png" alt="Web page" width="110"> | [Web page](WebViewApp) | `WKWebView` with a progress bar |
+| <img src="docs/screenshots/WebViewExample.png" alt="Browser" width="110"> | [Browser](WebViewExample) | Address field, back and forward |
+| <img src="docs/screenshots/SwiftPackageApp.png" alt="Swift package" width="110"> | [Swift package](SwiftPackageApp) | Uses [MBProgressHUD](https://github.com/jdg/MBProgressHUD) with Swift Package Manager |
 
+### Device and system
 
-- [To Do List](ToDoList) : TabView, TableView, Label, Text Field and Button are used in To Do List application. Thanks to the tab, you can switch between pages. When the user adds to the 2nd page and clicks the add button, he is registered in UserDefaults and lists it with the help of TableView on the first screen. The table is updated for each added data. If there is something we do not want in the list, we can delete that component by pulling the cell from right to left. The table is updated again with the deleted element.
+| | App | What it shows |
+|---|---|---|
+| <img src="docs/screenshots/GestureRecognizer.png" alt="Tap" width="110"> | [Tap](GestureRecognizer) | Flips a picture when it is tapped |
+| <img src="docs/screenshots/SwipeGestureRecognizer.png" alt="Swipe" width="110"> | [Swipe](SwipeGestureRecognizer) | Four swipe directions |
+| <img src="docs/screenshots/SwipeAndShakeApp.png" alt="Swipe and shake" width="110"> | [Swipe and shake](SwipeAndShakeApp) | `motionEnded` for shaking |
+| <img src="docs/screenshots/ControllingTheKeyboard.png" alt="Keyboard" width="110"> | [Keyboard](ControllingTheKeyboard) | Three ways to close it and `keyboardLayoutGuide` |
+| <img src="docs/screenshots/KeyboardForm.png" alt="Form" width="110"> | [Form](KeyboardForm) | A form that stays above the keyboard |
+| <img src="docs/screenshots/CustomKeyboardApp.png" alt="Custom keyboard" width="110"> | [Custom keyboard](CustomKeyboardApp) | A keyboard extension with numbers |
+| <img src="docs/screenshots/LanguageApp.png" alt="Languages" width="110"> | [Languages](LanguageApp) | String Catalog in English and Turkish |
+| <img src="docs/screenshots/QuickActionApp.png" alt="Quick actions" width="110"> | [Quick actions](QuickActionApp) | Shortcuts in the menu of the app icon |
+| <img src="docs/screenshots/MessageApp.png" alt="App Intents" width="110"> | [App Intents](MessageApp) | Sends a message with Siri or Shortcuts |
+| <img src="docs/screenshots/TouchID.png" alt="Biometrics" width="110"> | [Biometrics](TouchID) | Face ID, Touch ID and what the device has |
+| <img src="docs/screenshots/TouchIDApp.png" alt="Locked gallery" width="110"> | [Locked gallery](TouchIDApp) | Unlocks with Face ID or the passcode |
+| <img src="docs/screenshots/MapApp.png" alt="Map" width="110"> | [Map](MapApp) | Pins with a long press |
+| <img src="docs/screenshots/MapView.png" alt="Saved places" width="110"> | [Saved places](MapView) | MapKit, Core Data and the current location |
+| <img src="docs/screenshots/IntelligentImage.png" alt="Image recognition" width="110"> | [Image recognition](IntelligentImage) | Core ML and Vision tell what place a photo shows |
+| <img src="docs/screenshots/SpeechApp.png" alt="Dictation" width="110"> | [Dictation](SpeechApp) | Live speech recognition with the microphone |
+| <img src="docs/screenshots/AudioSpeechRecognition.png" alt="Audio to text" width="110"> | [Audio to text](AudioSpeechRecognition) | Recognizes the text in a sound file |
+| <img src="docs/screenshots/SpeechRecognition.png" alt="Text to speech" width="110"> | [Text to speech](SpeechRecognition) | Marks each word while it is spoken |
 
-<img src="Screenshots/toDoList1.png" width="200" /> <img src="Screenshots/toDoList6.png" width="200" /> <img src="Screenshots/toDoList2.png" width="200" /> <br>
-<img src="Screenshots/toDoList3.png" width="200" />  <img src="Screenshots/toDoList4.png" width="200" /> <img src="Screenshots/toDoList5.png" width="200" />
+## How the apps are built
 
+- The screens are made in code. `Segues` and `LaunchScreen` use a storyboard, because that is their topic.
+- `SceneDelegate.swift` creates the window and the first screen, and `ViewController.swift` is the best place to start reading.
+- The projects use synchronized folders, so a new file in the folder is part of the app without a change to the project file.
 
-- [Currency App](JsonApiApp) : Currency application is a basic application that instantly takes information with currencies and is displayed to the user. The user can see the code, buy-sell values and name related to the currency. Since the application uses JSON data, [SwiftyJSON](https://github.com/SwiftyJSON/SwiftyJSON) library is used. To be able to execute transactions related to extra HTTP requests [Alamofire](https://github.com/Alamofire/Alamofire) library is used. As an API [Döviz API](https://www.doviz.com/api/v1/currencies/all/latest) used.
+## Tests
 
-<img src="Screenshots/Currency2.png" width="200" /> <img src="Screenshots/Currency3.png" width="200" /> <br>
+`.github/scripts/test.sh` builds all 65 apps, installs them on a simulator and runs one UI test for each. The tests tap through the apps and take the screenshots on this page, so what you see is what the code does. GitHub Actions runs it for every pull request.
 
+Speech recognition and Face ID need a real device. For these apps the test only opens the app and checks the first screen.
 
-- [Downloading Web Content](DownloadingWebContent) : Downloading Web Content application enters an address from the web and takes the source code of the page. Regardless of the http or https section in the application, the address that is directly defined is accessed and the source files of the address are displayed on the Consol screen.
+## Credits
 
-<img src="Screenshots/webContent.png" width="500" />
+- The fruits, faces and icons were part of the first version of these examples.
+- `IntelligentImage` uses the GoogLeNetPlaces model from Apple's collection of Core ML models, trained by MIT on the Places205 dataset.
 
+## Contributing
 
-- [Web Kit App](WebViewExample) : If url information is entered using Web Kit, it is entered to the desired site without http or https extension. You can go forward or back in the site with the help of 2 buttons. The url address you go to is updated in the TextField field at the top. In order to log in with http, you should make a small adjustment in Plist section. You can find all of these in detail in the project.
+Issues and pull requests are welcome. If an app doesn't build with the current Xcode, please open an issue with the name of the project and the error.
 
-<img src="Screenshots/web1.png" width="200" /> <img src="Screenshots/web2.png" width="200" /> <img src="Screenshots/web3.png" width="200" />
+If this repository helps you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
 
+## License
 
-- [Auto Layout](AutoLayout) : Unlike the visual screen, the Auto Layout design is a project created by writing the necessary codes in the code section. In the example, a picture and a label were added. Many features have been added to the added label. Their locations and properties were defined. You can review the picture below:
-
-<img src="Screenshots/autoLayout.png" width="200" />
-
-
-- [Auto Layout Example](AutoLayoutExample) : The Auto Layout structure is one of the most important structures in iOS programming. You can make great designs in your applications by using 4 features correctly. These properties are: x, y axes and width - height properties. In the example, picture, label and button structures are used. You can review the picture below:
-
-<img src="Screenshots/auto_1.png" width="900" />
-
-## Contributing 🤝
-
-Issues and pull requests are welcome. If an example no longer builds with the current Xcode, please open an issue with the project name and the error.
-
-## Donation 💸
-
-If this project helps you, you can buy me a cup of coffee. ☕
-
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
-
-
-## License ℹ️
-
-Released under the [MIT License](LICENSE).
-
-```
-MIT License
-
-Copyright (c) 2022 Halil OZEL
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+[MIT](LICENSE)

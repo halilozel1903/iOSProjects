@@ -1,84 +1,51 @@
-//
-//  ViewController.swift
-//  AutoLayout
-//
-//  Updated by Halil Özel on 14.07.2022.
-//  Copyright © 2018 Halil Özel. All rights reserved.
-//
-
 import UIKit
 
-class ViewController: UIViewController {
-    
-    
-    let bearImageView : UIImageView = {
-        let imageView = UIImageView()
-        imageView.image = UIImage(named: "bear_first")
+/// Lays out an image and a text with layout anchors.
+final class ViewController: UIViewController {
+
+    private let bearImageView: UIImageView = {
+        let imageView = UIImageView(image: UIImage(named: "bear_first"))
+        imageView.contentMode = .scaleAspectFit
         imageView.translatesAutoresizingMaskIntoConstraints = false
         return imageView
     }()
-    
-    
-    let descriptionTextView : UITextView = {
-        
-        let textView = UITextView()
-        textView.text = "Join us today is cur fun and games !"
-        textView.font = UIFont.boldSystemFont(ofSize: 18)
-        textView.textAlignment = .center
-        textView.translatesAutoresizingMaskIntoConstraints = false
-        textView.isEditable = false
-        textView.isScrollEnabled = false
-        textView.isSelectable = false
-        return textView
-        
+
+    private let descriptionLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Join us today in our fun and games!"
+        label.font = .preferredFont(forTextStyle: .title2)
+        label.adjustsFontForContentSizeCategory = true
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
     }()
-    
-    
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view, typically from a nib.
-        
-        // let imageView = UIImage(named: "bear_first")!
-        // bgImageView = UIImageView(image: imageView)
-        // bgImageView?.frame = CGRect(x: 0, y: 0, width: 200, height: 200)
-        // self.view.addSubview(bearImageView)
-        
+        title = "Auto Layout"
+        view.backgroundColor = .systemBackground
+
+        // The guide takes the upper half of the screen, and the image sits in the middle of it.
+        let topHalf = UILayoutGuide()
+        view.addLayoutGuide(topHalf)
         view.addSubview(bearImageView)
-        view.addSubview(descriptionTextView)
-        
-        setupLayout()
-    }
-    
-    
-    private func setupLayout(){
-        bearImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-        bearImageView.topAnchor.constraint(equalTo: view.topAnchor,constant: 100).isActive = true
-        bearImageView.widthAnchor.constraint(equalToConstant: 200).isActive = true
-        bearImageView.heightAnchor.constraint(equalToConstant: 200).isActive = true
-        
-        
-        descriptionTextView.topAnchor.constraint(equalTo: bearImageView.bottomAnchor,constant:120).isActive = true
-        descriptionTextView.leftAnchor.constraint(equalTo: view.leftAnchor).isActive = true
-        descriptionTextView.rightAnchor.constraint(equalTo: view.rightAnchor).isActive = true
-        descriptionTextView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant:0).isActive = true
-        
-        /*
-         
-         // this enables autolayout for our imageview
-         
-         bearImageView.translatesAutoresizingMaskIntoConstraints = false
-         
-         // düzeni otamatik yapmamasını gerektiğini bildirdik.
-         
-         
-         bearImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-         // bgImageView?.centerYAnchor.constraint(equalTo: view.centerYAnchor).isActive = true
-         
-         bearImageView.topAnchor.constraint(equalTo: view.topAnchor, constant: 50).isActive = true
-         
-         bearImageView.widthAnchor.constraint(equalToConstant: 200).isActive = true
-         bearImageView.heightAnchor.constraint(equalToConstant: 200).isActive = true*/
+        view.addSubview(descriptionLabel)
+
+        NSLayoutConstraint.activate([
+            topHalf.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            topHalf.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            topHalf.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            topHalf.heightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.heightAnchor, multiplier: 0.5),
+
+            bearImageView.centerXAnchor.constraint(equalTo: topHalf.centerXAnchor),
+            bearImageView.centerYAnchor.constraint(equalTo: topHalf.centerYAnchor),
+            bearImageView.heightAnchor.constraint(equalTo: topHalf.heightAnchor, multiplier: 0.7),
+            bearImageView.widthAnchor.constraint(equalTo: bearImageView.heightAnchor),
+
+            descriptionLabel.topAnchor.constraint(equalTo: topHalf.bottomAnchor, constant: 24),
+            descriptionLabel.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
+            descriptionLabel.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
+        ])
     }
 }
-
