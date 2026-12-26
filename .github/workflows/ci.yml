@@ -15,30 +15,12 @@ concurrency:
 jobs:
   launch:
     name: Build and test all apps
-    permissions:
-      contents: write # PREVIEW
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
       - run: bash .github/scripts/test.sh
-        env: # ONLY
-          ONLY_APPS: CoreDataExample|CollectionViewApplication|MessageApp|QuickActionApp # ONLY
-          ONLY_TESTS: >- # ONLY
-            -only-testing:UITests/DataAndWebTests/testCoreDataExample -only-testing:UITests/PlatformTests/testMessageApp
-            -only-testing:UITests/ListTests/testCollectionViewApplication -only-testing:UITests/PlatformTests/testQuickActionApp
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: screenshots
           path: screenshots/
-
-      # PREVIEW-START
-      - name: Push the screenshots to a preview branch
-        if: always()
-        run: |
-          git checkout -q --orphan ci-screenshots
-          git rm -rfq --cached .
-          git add -f screenshots
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots"
-          git push -qf origin ci-screenshots
-      # PREVIEW-END

@@ -16,7 +16,7 @@ build() {
 }
 export -f build
 mkdir -p build
-ls -d */*.xcodeproj | cut -d/ -f1 | grep -xE "${ONLY_APPS:-.*}" | xargs -P 3 -I{} bash -c 'build {}'
+ls -d */*.xcodeproj | cut -d/ -f1 | xargs -P 3 -I{} bash -c 'build {}'
 
 # The newest iPhone that is not a foldable.
 DEVICE="$(xcrun simctl list devices available -j | python3 -c '
@@ -51,7 +51,7 @@ xcrun simctl location "$DEVICE" set 41.0256,28.9742
 command -v xcodegen > /dev/null || brew install --quiet xcodegen
 (cd .github/ui-tests && xcodegen generate --quiet)
 if ! TEST_RUNNER_SCREENSHOTS="$PWD/screenshots" xcodebuild test \
-  -project .github/ui-tests/UITests.xcodeproj -scheme UITests -destination "id=$DEVICE" ${ONLY_TESTS:-} \
+  -project .github/ui-tests/UITests.xcodeproj -scheme UITests -destination "id=$DEVICE" \
   -derivedDataPath build/ui-tests CODE_SIGNING_ALLOWED=NO -quiet; then
   xcrun xcresulttool get test-results summary --path build/ui-tests/Logs/Test/*.xcresult | grep -E 'failureText|testName'
   exit 1
