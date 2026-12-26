@@ -22,13 +22,10 @@ jobs:
       - uses: actions/checkout@v7
       - run: bash .github/scripts/test.sh
         env: # ONLY
-          ONLY_APPS: Animations|LanguageApp|JsonApiApp|SpeechApp|BombTimer|StopwatchApp|CoreDataExample|TableViewSearch|MapView|QuickActionApp|SpeechRecognition|CollectionViewApplication # ONLY
+          ONLY_APPS: CoreDataExample|CollectionViewApplication|MessageApp|QuickActionApp # ONLY
           ONLY_TESTS: >- # ONLY
-            -only-testing:UITests/DataAndWebTests/testJsonApiApp -only-testing:UITests/PlatformTests/testSpeechApp -only-testing:UITests/BasicsTests/testAnimations -only-testing:UITests/PlatformTests/testLanguageApp
-            -only-testing:UITests/BasicsTests/testBombTimer -only-testing:UITests/BasicsTests/testStopwatchApp
-            -only-testing:UITests/DataAndWebTests/testCoreDataExample -only-testing:UITests/ListTests/testTableViewSearch
-            -only-testing:UITests/ListTests/testCollectionViewApplication -only-testing:UITests/PlatformTests/testMapView
-            -only-testing:UITests/PlatformTests/testQuickActionApp -only-testing:UITests/PlatformTests/testSpeechRecognition
+            -only-testing:UITests/DataAndWebTests/testCoreDataExample -only-testing:UITests/PlatformTests/testMessageApp
+            -only-testing:UITests/ListTests/testCollectionViewApplication -only-testing:UITests/PlatformTests/testQuickActionApp
       - uses: actions/upload-artifact@v7
         if: always()
         with:

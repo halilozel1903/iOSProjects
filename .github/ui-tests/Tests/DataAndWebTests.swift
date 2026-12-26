@@ -14,7 +14,7 @@ final class DataAndWebTests: AppTestCase {
         app.launch()
         expect("Kyoto")
         try screenshot("CoreDataExample")
-        app.staticTexts["Kyoto"].swipeLeft()
+        app.cells.containing(.staticText, identifier: "Kyoto").firstMatch.swipeLeft()
         app.buttons["Delete"].tap()
         XCTAssertTrue(app.staticTexts["Kyoto"].waitForNonExistence(timeout: 5))
     }

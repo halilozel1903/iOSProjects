@@ -62,6 +62,7 @@ final class PlacesViewController: UITableViewController {
         content.imageProperties.reservedLayoutSize = CGSize(width: 60, height: 44)
         content.imageProperties.cornerRadius = 6
         cell.contentConfiguration = content
+        cell.selectionStyle = .none
         return cell
     }
 

@@ -9,10 +9,12 @@ class AppTestCase: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// Keeps a picture of the screen where a test failed.
+    /// Keeps a picture of the screen where a test failed. Closes the app, so its keyboard doesn't stay for the next one.
     override func tearDown() async throws {
-        guard let testRun, testRun.totalFailureCount > 0 else { return }
-        try screenshot("failed-" + testRun.test.name.filter(\.isLetter))
+        if let testRun, testRun.totalFailureCount > 0 {
+            try screenshot("failed-" + testRun.test.name.filter(\.isLetter))
+        }
+        app?.terminate()
     }
 
     /// Launches the app and waits for a text on its first screen.
