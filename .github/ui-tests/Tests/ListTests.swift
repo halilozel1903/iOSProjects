@@ -10,6 +10,7 @@ final class ListTests: AppTestCase {
 
     func testCollectionViewApplication() throws {
         open("CollectionViewApplication", expecting: "Galata Tower")
+        Thread.sleep(forTimeInterval: 10) // Apple Maps draws the pictures.
         try screenshot("CollectionViewApplication")
         app.collectionViews.cells.element(boundBy: 1).tap()
         XCTAssertTrue(app.navigationBars["Maiden's Tower"].waitForExistence(timeout: 5))

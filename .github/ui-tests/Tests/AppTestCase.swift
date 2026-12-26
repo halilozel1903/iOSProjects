@@ -9,6 +9,11 @@ class AppTestCase: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// Keeps a picture of the screen where a test failed.
+    override func tearDown() async throws {
+        if testRun?.hasSucceeded == false { try screenshot("failed-\(testRun?.test.name ?? "test")".filter { $0.isLetter || $0 == "-" }) }
+    }
+
     /// Launches the app and waits for a text on its first screen.
     func open(_ name: String, expecting text: String, file: StaticString = #filePath, line: UInt = #line) {
         app = XCUIApplication(bundleIdentifier: "com.halil.ozel.\(name)")

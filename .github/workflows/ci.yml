@@ -21,6 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: bash .github/scripts/test.sh
+        env: # ONLY
+          ONLY_APPS: BombTimer|StopwatchApp|CoreDataExample|TableViewSearch|MapView|QuickActionApp|SpeechRecognition|CollectionViewApplication # ONLY
+          ONLY_TESTS: >- # ONLY
+            -only-testing:UITests/BasicsTests/testBombTimer -only-testing:UITests/BasicsTests/testStopwatchApp
+            -only-testing:UITests/DataAndWebTests/testCoreDataExample -only-testing:UITests/ListTests/testTableViewSearch
+            -only-testing:UITests/ListTests/testCollectionViewApplication -only-testing:UITests/PlatformTests/testMapView
+            -only-testing:UITests/PlatformTests/testQuickActionApp -only-testing:UITests/PlatformTests/testSpeechRecognition
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -65,7 +65,7 @@ final class ViewController: UIViewController {
         if startedAt == nil {
             startedAt = clock.now
             // Calls back once per frame of the screen.
-            displayLink = CADisplayLink(target: self, selector: #selector(update))
+            displayLink = CADisplayLink(target: self, selector: #selector(showTime))
             displayLink?.add(to: .main, forMode: .common)
         } else {
             earlier = elapsed
@@ -86,8 +86,13 @@ final class ViewController: UIViewController {
         update()
     }
 
-    @objc private func update() {
+    @objc private func showTime() {
         timeLabel.text = Self.text(elapsed)
+    }
+
+    /// The buttons and the laps change only after a tap, so they are not set again for every frame.
+    private func update() {
+        showTime()
         lapsLabel.text = laps.enumerated().reversed()
             .map { "Lap \($0.offset + 1)   \(Self.text($0.element))" }.joined(separator: "\n")
         startButton.configuration?.title = startedAt == nil ? "Start" : "Stop"
