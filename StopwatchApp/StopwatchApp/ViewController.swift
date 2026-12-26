@@ -27,12 +27,13 @@ final class ViewController: UIViewController {
         return label
     }()
 
+    // The titles change, so they are only in the configurations. VoiceOver would keep reading the title of the action.
     private lazy var startButton = UIButton(
-        configuration: .filled(), primaryAction: UIAction(title: "Start") { [unowned self] _ in startOrStop() }
+        configuration: .filled(), primaryAction: UIAction { [unowned self] _ in startOrStop() }
     )
 
     private lazy var lapButton = UIButton(
-        configuration: .filled(), primaryAction: UIAction(title: "Lap") { [unowned self] _ in lapOrReset() }
+        configuration: .filled(), primaryAction: UIAction { [unowned self] _ in lapOrReset() }
     )
 
     private var elapsed: Duration {

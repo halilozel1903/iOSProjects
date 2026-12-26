@@ -49,7 +49,7 @@ final class ListTests: AppTestCase {
         XCTAssertFalse(app.staticTexts["Adana"].exists)
         try screenshot("TableViewSearch")
         app.searchFields.firstMatch.typeText("xyz")
-        expect("No Results")
+        expect("No results for")
     }
 
     func testToDoList() throws {

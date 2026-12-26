@@ -36,14 +36,15 @@ final class PlacesViewController: UITableViewController {
 
     private func updateEmptyState() {
         guard cities.isEmpty else {
-            contentUnavailableConfiguration = nil
+            tableView.backgroundView = nil
             return
         }
         var empty = UIContentUnavailableConfiguration.empty()
         empty.image = UIImage(systemName: "building.2")
         empty.text = "No cities yet"
         empty.secondaryText = "Tap + to add the first one."
-        contentUnavailableConfiguration = empty
+        // Not contentUnavailableConfiguration: VoiceOver reads only what belongs to the table.
+        tableView.backgroundView = UIContentUnavailableView(configuration: empty)
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

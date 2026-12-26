@@ -11,7 +11,8 @@ class AppTestCase: XCTestCase {
 
     /// Keeps a picture of the screen where a test failed.
     override func tearDown() async throws {
-        if testRun?.hasSucceeded == false { try screenshot("failed-\(testRun?.test.name ?? "test")".filter { $0.isLetter || $0 == "-" }) }
+        guard let testRun, testRun.totalFailureCount > 0 else { return }
+        try screenshot("failed-" + testRun.test.name.filter(\.isLetter))
     }
 
     /// Launches the app and waits for a text on its first screen.

@@ -19,7 +19,7 @@ final class ViewController: UITableViewController {
                 let latest = try await ExchangeRates.latest(base: "USD")
                 rates = latest.rates.sorted { $0.key < $1.key }.map { ($0.key, $0.value) }
                 navigationItem.prompt = "European Central Bank, \(latest.date)"
-                contentUnavailableConfiguration = nil
+                tableView.backgroundView = nil
             } catch {
                 rates = []
                 showMessage(for: error)
@@ -37,7 +37,8 @@ final class ViewController: UITableViewController {
         configuration.button = .filled()
         configuration.button.title = "Try again"
         configuration.buttonProperties.primaryAction = UIAction { [unowned self] _ in load() }
-        contentUnavailableConfiguration = configuration
+        // Not contentUnavailableConfiguration: VoiceOver reads only what belongs to the table.
+        tableView.backgroundView = UIContentUnavailableView(configuration: configuration)
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

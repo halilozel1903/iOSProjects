@@ -23,8 +23,9 @@ final class ViewController: UIViewController {
         return label
     }()
 
+    // The title changes, so it is only in the configuration. VoiceOver would keep reading the title of the action.
     private lazy var settingsButton = UIButton(
-        configuration: .filled(), primaryAction: UIAction(title: "Open Settings") { [unowned self] _ in openSettings() }
+        configuration: .filled(), primaryAction: UIAction { [unowned self] _ in openSettings() }
     )
 
     private lazy var picker = UISegmentedControl(frame: .zero, actions: languages.map { language in

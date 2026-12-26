@@ -37,8 +37,9 @@ final class ViewController: UIViewController {
         configuration: .filled(), primaryAction: UIAction(title: "+10") { [unowned self] _ in change(by: 10) }
     )
 
+    // The title changes, so it is only in the configuration. VoiceOver would keep reading the title of the action.
     private lazy var playButton = UIButton(
-        configuration: .filled(), primaryAction: UIAction(title: "Start") { [unowned self] _ in toggle() }
+        configuration: .filled(), primaryAction: UIAction { [unowned self] _ in toggle() }
     )
 
     private lazy var resetButton = UIButton(

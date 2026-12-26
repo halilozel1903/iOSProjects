@@ -16,12 +16,14 @@ final class ViewController: UIViewController {
         return label
     }()
 
+    // The title changes, so it is only in the configuration. VoiceOver would keep reading the title of the action.
     private lazy var playButton = UIButton(
-        configuration: .filled(), primaryAction: UIAction(title: "Read aloud") { [unowned self] _ in togglePlaying() }
+        configuration: .filled(), primaryAction: UIAction { [unowned self] _ in togglePlaying() }
     )
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        playButton.configuration?.title = "Read aloud"
         title = "Text to speech"
         view.backgroundColor = .systemBackground
         textLabel.text = text
@@ -50,6 +52,7 @@ final class ViewController: UIViewController {
     }
 
     private func mark(_ range: NSRange) {
+        guard synthesizer.isSpeaking else { return }
         let marked = NSMutableAttributedString(string: text)
         marked.addAttribute(.backgroundColor, value: UIColor.systemYellow, range: range)
         marked.addAttribute(.foregroundColor, value: UIColor.black, range: range)

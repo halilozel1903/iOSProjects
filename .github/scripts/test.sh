@@ -37,6 +37,10 @@ fi
 xcrun simctl boot "$DEVICE" || true
 xcrun simctl bootstatus "$DEVICE" -b > /dev/null
 xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
+# The keyboard explains itself the first time and would cover the apps.
+xcrun simctl spawn "$DEVICE" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+# First, so its icon is on the first pages of the Home Screen for the test of the quick actions.
+xcrun simctl install "$DEVICE" build/QuickActionApp/Build/Products/Debug-iphonesimulator/QuickActionApp.app
 for app in build/*/Build/Products/Debug-iphonesimulator/*.app; do
   xcrun simctl install "$DEVICE" "$app"
 done

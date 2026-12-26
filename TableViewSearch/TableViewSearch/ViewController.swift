@@ -39,7 +39,10 @@ extension ViewController: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
         let text = searchController.searchBar.text ?? ""
         results = text.isEmpty ? cities : cities.filter { $0.localizedStandardContains(text) }
-        contentUnavailableConfiguration = results.isEmpty ? UIContentUnavailableConfiguration.search() : nil
+        var empty = UIContentUnavailableConfiguration.search()
+        empty.text = "No results for “\(text)”"
+        // Not contentUnavailableConfiguration: VoiceOver reads only what belongs to the table.
+        tableView.backgroundView = results.isEmpty ? UIContentUnavailableView(configuration: empty) : nil
         tableView.reloadData()
     }
 }

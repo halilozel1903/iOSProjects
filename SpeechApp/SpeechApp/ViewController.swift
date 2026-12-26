@@ -20,12 +20,14 @@ final class ViewController: UIViewController {
         return label
     }()
 
+    // The title changes, so it is only in the configuration. VoiceOver would keep reading the title of the action.
     private lazy var recordButton = UIButton(
-        configuration: .filled(), primaryAction: UIAction(title: "Start") { [unowned self] _ in toggle() }
+        configuration: .filled(), primaryAction: UIAction { [unowned self] _ in toggle() }
     )
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        recordButton.configuration?.title = "Start"
         title = "Dictation"
         view.backgroundColor = .systemBackground
         let stack = UIStackView(arrangedSubviews: [textLabel, recordButton])

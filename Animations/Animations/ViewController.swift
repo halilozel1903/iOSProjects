@@ -12,8 +12,9 @@ final class ViewController: UIViewController {
         return imageView
     }()
 
+    // The title changes, so it is only in the configuration. VoiceOver would keep reading the title of the action.
     private lazy var playButton = UIButton(
-        configuration: .filled(), primaryAction: UIAction(title: "Start animation") { [unowned self] _ in
+        configuration: .filled(), primaryAction: UIAction { [unowned self] _ in
             togglePlaying()
         }
     )
